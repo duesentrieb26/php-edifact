@@ -584,6 +584,15 @@ Nicht abgebildet: Fahrer, Kennzeichen und Frachtführer im `TDT` (ITEK 3.5), Lie
 
 Nicht abgebildet: Forderungskonto (`RFF+AP`), Filialnummer, Baustelle und Lieferempfänger (`NAD+BP`, `WE`, `DP`), Ursprungsland (`ALI`), Zolltarifnummer (`GIN+SC`), Reverse-Charge-Hinweis an der Position (`FTX+TXD`), weitere Positionsreferenzen (`AAY`, `ACE`, `ACD`, `ADA`), die Basis eines Zu-/Abschlags (`MOA+25`), bonus- und skontofähiger Betrag (`MOA+12`, `109`).
 
+## Versionierung
+
+Die Lib folgt [Semantic Versioning](https://semver.org). Eine Version ist ein Git-Tag wie `1.0.0`; was sich geändert hat, steht in [CHANGELOG.md](CHANGELOG.md) (englisch).
+
+- Die öffentliche Schnittstelle sind die Klassen direkt in `Duesentrieb26\Edifact` (`Edifact`, `Envelope`, `Interchange`, `Message`, `MessageTranslator`, `Problems`, `Profile`), alles unter `Document\` und `Exception\` sowie `Syntax\Segment`. Eine unverträgliche Änderung daran ist eine Hauptversion.
+- Alles unter `Profile\Itek\`, `Profile\Itek35\` und `Profile\Itek42\` und der Rest von `Syntax\` ist intern und kann sich mit jeder Version ändern.
+- Was ein Profil schreibt und was es abweist, richtet sich nach seinem Guide. Eine Korrektur daran, auch eine strengere Prüfung, ist eine Nebenversion und steht im Changelog unter „Changed". Ebenso neue Nachrichtentypen, Felder und Profile.
+- Der Wortlaut von Mängeln und Fehlermeldungen gehört nicht zur Schnittstelle.
+
 ## Entwicklung
 
 ```bash

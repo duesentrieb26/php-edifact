@@ -584,6 +584,15 @@ Not mapped: driver, licence plate and carrier in the `TDT` (ITEK 3.5), the carri
 
 Not mapped: receivables account (`RFF+AP`), branch number, construction site and delivery recipient (`NAD+BP`, `WE`, `DP`), country of origin (`ALI`), customs tariff number (`GIN+SC`), the reverse charge note on the line (`FTX+TXD`), further line references (`AAY`, `ACE`, `ACD`, `ADA`), the basis of an allowance or charge (`MOA+25`), the amounts eligible for bonus and for cash discount (`MOA+12`, `109`).
 
+## Versioning
+
+The library follows [Semantic Versioning](https://semver.org). A release is a git tag such as `1.0.0`; [CHANGELOG.md](CHANGELOG.md) lists what changed.
+
+- The public API is the classes directly in `Duesentrieb26\Edifact` (`Edifact`, `Envelope`, `Interchange`, `Message`, `MessageTranslator`, `Problems`, `Profile`), everything under `Document\` and `Exception\`, and `Syntax\Segment`. An incompatible change to it is a major release.
+- Everything under `Profile\Itek\`, `Profile\Itek35\` and `Profile\Itek42\` and the rest of `Syntax\` is internal and may change in any release.
+- What a profile writes and what it rejects follows its guide. A correction of that, also a stricter check, is a minor release and stands under "Changed" in the changelog. So are new message types, fields and profiles.
+- The wording of problems and of error messages is not part of the API.
+
 ## Development
 
 ```bash
