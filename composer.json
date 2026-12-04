@@ -1,0 +1,33 @@
+{
+    "name": "duesentrieb26/edifact",
+    "description": "Generate and parse UN/EDIFACT messages (ITEK/EDITEC profiles) from typed documents",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2 <8.7",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Duesentrieb26\\Edifact\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Duesentrieb26\\Edifact\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:memory": "phpunit --group memory"
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
+        },
+        "sort-packages": true
+    }
+}

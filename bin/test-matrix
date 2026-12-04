@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs the test suite on every supported PHP version (needs Docker).
+set -e
+for v in 8.2 8.3 8.4 8.5 8.6; do
+  echo "== PHP $v"
+  img="php:$v-cli"
+  # Some official images ship without mbstring (8.6 does); build a local one with it, once.
+  if ! docker run --rm "$img" php -m | grep -qx mbstring; then
+    img="edifact-test-php:$v"
+    docker image inspect "$img" >/dev/null 2>&1 || printf 'FROM php:%s-cli\nRUN apt-get update && apt-get install -y --no-install-recommends libonig-dev && docker-php-ext-install mbstring\n' "$v" | docker build -q -t "$img" -
+  fi
+  docker run --rm -v "$PWD":/app -w /app "$img" vendor/bin/phpunit --no-progress
+done
