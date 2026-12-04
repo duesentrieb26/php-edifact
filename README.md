@@ -1,22 +1,26 @@
 # duesentrieb26/edifact
 
-Erzeugt und liest UN/EDIFACT-Nachrichten aus typisierten Belegobjekten. Das ERP arbeitet mit **einem** Satz Belege; in welchem Branchenprofil eine Nachricht geschrieben wird, ist ein Parameter je Handelspartner. Beim Einlesen wird das Profil aus der Nachricht erkannt.
+**English** · [Deutsch](README.de.md)
 
-| Nachricht | ITEK 3.5 | ITEK 4.2 |
+Generates and reads UN/EDIFACT messages from typed document objects. An ERP works with **one** set of documents; the industry profile a message is written in is a parameter per trading partner. When reading, the profile is detected from the message.
+
+ITEK 3.5 and 4.2 are the EDITEC subsets of the HVAC and plumbing trade, published by ITEK.
+
+| Message | ITEK 3.5 | ITEK 4.2 |
 |---|---|---|
-| ORDERS (`Order`) | schreiben, lesen | schreiben, lesen |
-| ORDRSP (`OrderResponse`) | schreiben, lesen | schreiben, lesen |
-| DESADV (`DespatchAdvice`) | schreiben, lesen | schreiben, lesen |
-| INVOIC (`Invoice`) | schreiben, lesen | schreiben, lesen |
-| RETANN (`ReturnRequest`) | – | schreiben, lesen |
-| RETINS (`ReturnInstruction`) | – | schreiben, lesen |
-| REMADV (`RemittanceAdvice`) | – | schreiben, lesen |
-| INVRPT (`InventoryReport`) | – | schreiben, lesen |
-| SLSRPT (`SalesReport`) | – | schreiben, lesen |
+| ORDERS (`Order`) | write, read | write, read |
+| ORDRSP (`OrderResponse`) | write, read | write, read |
+| DESADV (`DespatchAdvice`) | write, read | write, read |
+| INVOIC (`Invoice`) | write, read | write, read |
+| RETANN (`ReturnRequest`) | – | write, read |
+| RETINS (`ReturnInstruction`) | – | write, read |
+| REMADV (`RemittanceAdvice`) | – | write, read |
+| INVRPT (`InventoryReport`) | – | write, read |
+| SLSRPT (`SalesReport`) | – | write, read |
 
-Voraussetzungen: PHP 8.2 bis 8.6 mit `ext-mbstring`. Keine weiteren Abhängigkeiten.
+Requirements: PHP 8.2 to 8.6 with `ext-mbstring`. No other dependencies.
 
-## Bestellung schreiben
+## Writing an order
 
 ```php
 use Duesentrieb26\Edifact\Document\{Date, Order, OrderLine, OrderType, Party};
@@ -33,32 +37,32 @@ $order = new Order(
 
 $edifact = new Edifact();
 $bytes = $edifact->write(
-    [$order],                                   // ein oder mehrere Belege
-    Profile::itek42(),                          // oder Profile::itek35(), je Handelspartner
+    [$order],                                   // one or more documents
+    Profile::itek42(),                          // or Profile::itek35(), per trading partner
     new Envelope(sender: '4012345200003', recipient: '4012345100006', reference: '000123',
         senderQualifier: '14', recipientQualifier: '14'),
 );
 ```
 
-- Beträge, Mengen und Prozente sind Dezimal-Strings mit Punkt (`'12.50'`), nie `float`. Geschrieben wird mit Komma, Stellen werden weder ergänzt noch gerundet.
-- `null`, `''` und reine Leerzeichen bedeuten „nicht gesetzt" und erzeugen kein Segment.
-- Erfüllt ein Beleg das Profil nicht, wirft `write()` eine `ValidationException`. `$e->problems` listet **alle** Mängel auf einmal.
-- Kennungen und Nummern (Partner-ID, Artikel-, Beleg-, Referenznummern, Merkmals-IDs und -Werte) werden nicht verändert: Zu lang ist ein Mangel, ebenso Zeilenumbrüche und Zeichen außerhalb von ISO-8859-1. Einzige Ausnahme ist das typografische Minus `−` (U+2212), das mit kopierten Bestellnummern hereinkommt: Es wird zu `-`. Namen, Orte und Freitexte werden auf die Länge des Guides gekürzt bzw. umbrochen, eine lange Straße wird auf mehrere Komponenten verteilt statt abgeschnitten, Zeilenumbrüche darin werden zu Leerzeichen. `€` und `…` werden dabei schon vor dem Kürzen zu `EUR` und `...`, damit eine volle Zeile auf der Leitung nicht länger wird als erlaubt.
-- Eine Übertragungsdatei braucht mindestens einen Beleg: `write([])` ist ein Mangel.
-- Die Basisartikelnummer (`ArticleNumberType::Base`, `BA`) gibt es nur in ORDERS 4.2, die Artikelnummer des Großhändlers (`Buyer`, `BP`) und die Produktgruppe (`ProductGroup`, `SG`) nur im Verkaufsbericht; überall sonst sind sie ein Mangel.
-- Eine Bestellung braucht mindestens eine Position, jede Position eine Artikelnummer, eine Variantenartikelnummer oder eine Spezifizierung. Ein Partner braucht eine ID oder einen Namen, ein Ansprechpartner einen Namen. Ein leeres `Party`-Objekt gilt als nicht gesetzt.
-- Auch der Umschlag wird geprüft: Absender, Empfänger (je bis 35 Zeichen) und Referenz (bis 14 Zeichen) sind Pflicht.
-- Ein Feld, das das gewählte Profil nicht kennt, wird nicht übertragen (siehe Tabelle unten). Das ist kein Fehler.
+- Amounts, quantities and percentages are decimal strings with a point (`'12.50'`), never `float`. They are written with a comma; digits are neither added nor rounded.
+- `null`, `''` and nothing but whitespace mean "not set" and produce no segment.
+- If a document does not satisfy the profile, `write()` throws a `ValidationException`. `$e->problems` lists **all** problems at once.
+- Identifiers and numbers (party id, article, document and reference numbers, feature ids and values) are not changed: too long is a problem, and so are line breaks and characters outside ISO-8859-1. The only exception is the typographic minus `−` (U+2212), which comes in with copied order numbers: it becomes `-`. Names, places and free texts are cut or wrapped to the length of the guide, a long street is spread over several components instead of being cut off, and line breaks in them become spaces. `€` and `…` are turned into `EUR` and `...` before cutting, so that a full line does not get longer on the wire than allowed.
+- An interchange needs at least one document: `write([])` is a problem.
+- The base article number (`ArticleNumberType::Base`, `BA`) exists only in ORDERS 4.2, the wholesaler's article number (`Buyer`, `BP`) and the product group (`ProductGroup`, `SG`) only in the sales report; everywhere else they are a problem.
+- An order needs at least one line, and every line an article number, a variant article number or a specification. A party needs an id or a name, a contact needs a name. An empty `Party` object counts as not set.
+- The envelope is checked too: sender, recipient (up to 35 characters each) and reference (up to 14 characters) are mandatory.
+- A field the chosen profile does not know is not transmitted (see the tables below). That is not an error.
 
-## Bestellbestätigung schreiben
+## Writing an order response
 
 ```php
 use Duesentrieb26\Edifact\Document\{DeliveryDate, OrderResponse, OrderResponseLine};
 
 $response = new OrderResponse(
-    number: '700202',                                  // eigene Auftragsnummer
+    number: '700202',                                  // your own order number
     date: Date::day(new DateTimeImmutable('2026-11-25')),
-    orderNumber: '100.A10B-87654321-002',              // Bestellnummer des Großhändlers
+    orderNumber: '100.A10B-87654321-002',              // the wholesaler's order number
     orderDate: Date::day(new DateTimeImmutable('2026-11-24')),
     supplier: new Party('4012345100006'),
     buyer: new Party('4012345300017'),
@@ -74,9 +78,9 @@ $response = new OrderResponse(
 $bytes = $edifact->write([$response], Profile::itek35(), $envelope);
 ```
 
-ORDRSP in ITEK 3.5 läuft heute über den Fork `edifact-generator`. Die Lib schreibt deshalb in 3.5 dieselbe Segmentfolge wie der Fork, auch wo sie vom Guide abweicht (die Abweichungen stehen im Kopf von `Profile\Itek35\OrdrspTranslator`). Wie der Fork: Positionstexte werden an der Wortgrenze auf zwei IMD-Komponenten verteilt, der Nettopreis steht vor dem Bruttopreis. Bewusst anders als der Fork: Umlaute in Positionstexten bleiben erhalten (kein `ae`), Mengen und Preise werden nicht auf feste Nachkommastellen aufgefüllt, die Einheit eines Preises ist die der Position (der Fork schreibt immer `PCE`), ein Ansprechpartner braucht einen Namen, und die Nachrichtenreferenz im UNH zählt `1`, `2`, ….
+ORDRSP in ITEK 3.5 is in production today through a fork of `edifact-generator`. In 3.5 the library therefore writes the same segment order as the fork, also where it differs from the guide (the differences are listed in the header of `Profile\Itek35\OrdrspTranslator`). Like the fork: line texts are split at a word boundary over two IMD components, and the net price comes before the gross price. Deliberately different from the fork: umlauts in line texts are kept (no `ae`), quantities and prices are not padded to a fixed number of decimals, the unit of a price is that of the line (the fork always writes `PCE`), a contact needs a name, and the message reference in the UNH counts `1`, `2`, ….
 
-## Liefermeldung schreiben
+## Writing a despatch advice
 
 ```php
 use Duesentrieb26\Edifact\Document\{DeliveryDateKind, DespatchAdvice, DespatchLine, Measurement, Package};
@@ -89,7 +93,7 @@ $advice = new DespatchAdvice(
     buyer: new Party('4012345300017'),
     shipmentNumber: '16789', transportMode: '30', transportMeans: '31',
     packages: [
-        new Package(quantity: '1', type: 'PN',                       // die Sendung: eine Palette
+        new Package(quantity: '1', type: 'PN',                       // the shipment: one pallet
             measurements: [new Measurement('BW', '925.33', 'KGM')],
             packages: [
                 new Package(quantity: '3', type: 'CT', identifier: '00343107380000001051', lines: [
@@ -104,11 +108,11 @@ $advice = new DespatchAdvice(
 $bytes = $edifact->write([$advice], Profile::itek42(), $envelope);
 ```
 
-Die Ware wird als Baum von Packstücken beschrieben; jede Liefermeldung hat mindestens eine Ebene. Ohne Verpackungsangaben genügt `new Package(lines: [...])`. Die Lib nummeriert die Ebenen selbst (`CPS+1`, `CPS+2+1`, …). Gesamtzahl und Gesamtgewicht rechnet sie nicht aus: Beides gehört an das oberste Packstück.
+The goods are described as a tree of packages; every despatch advice has at least one level. Without packaging details `new Package(lines: [...])` is enough. The library numbers the levels itself (`CPS+1`, `CPS+2+1`, …). It does not calculate the total count and the total weight: both belong on the top package.
 
-DESADV in ITEK 3.5 läuft heute über den Fork. Für Positionen in Packstücken schreibt die Lib dort dieselbe Segmentfolge wie der Fork (geprüft an seiner Ausgabe, `tests/fixtures/itek35/desadv-fork.edi`). Lose Positionen (`Desadv::addItem` im Fork) hängen direkt an einer Ebene, auch neben Packstücken: `new Package('1', 'PN', lines: [...], packages: [...])`. Sie haben dieselbe Segmentfolge wie Positionen in Packstücken. Die Datumsangaben, die `addItem` im Fork zusätzlich schrieb (Bestell- und Lieferscheindatum, Liefertermin direkt nach der Menge), überträgt die Lib in 3.5 nicht: Der Guide kennt sie an der Position nicht, und das ERP hat diesen Weg nie benutzt. Bewusst anders: Summen werden nicht berechnet und Gewichte nicht gerundet; eine Verpackungsart direkt an der Position gibt es nicht, dafür ein untergeordnetes Packstück; Ansprechpartner hängen am jeweiligen Partner.
+DESADV in ITEK 3.5 is in production today through the fork. For lines in packages the library writes the same segment order there as the fork (checked against its output, `tests/fixtures/itek35/desadv-fork.edi`). Loose lines (`Desadv::addItem` in the fork) hang directly on a level, also next to packages: `new Package('1', 'PN', lines: [...], packages: [...])`. They have the same segment order as lines in packages. The dates that `addItem` wrote in addition in the fork (order and delivery note date, delivery date right after the quantity) are not transmitted by the library in 3.5: the guide does not know them on the line, and the ERP never used that path. Deliberately different: totals are not calculated and weights are not rounded; there is no packaging type directly on the line but a subordinate package instead; contacts hang on their party.
 
-## Rechnung schreiben
+## Writing an invoice
 
 ```php
 use Duesentrieb26\Edifact\Document\{CashDiscount, Invoice, InvoiceLine, Price, PriceType, TaxLine};
@@ -139,13 +143,13 @@ $invoice = new Invoice(
 $bytes = $edifact->write([$invoice], Profile::itek35(), $envelope);
 ```
 
-Die Lib rechnet nichts aus: Positionsbeträge, Summen und Steuern liefert das ERP so, wie sie auf der Rechnung stehen. Bei einem Storno (`InvoiceFunction::Cancellation`) ist die stornierte Rechnung in `referencedInvoiceNumber` Pflicht.
+The library calculates nothing: line amounts, totals and taxes are supplied by the ERP as they are printed on the invoice. For a cancellation (`InvoiceFunction::Cancellation`) the cancelled invoice is mandatory in `referencedInvoiceNumber`.
 
-Beim Lesen gilt: Ein Multiplikator ist eine ALC-Gruppe mit `PCD+1`; ein Rabatt mit dem Code `SF` und `PCD+3` (so schreibt ihn der Fork) bleibt ein Rabatt. Referenzen, die erst nach dem Ansprechpartner folgen (`RFF+VA`/`RFF+FC` aus `setVatNumber`/`setCustomerVatNumber` des Forks), werden keinem Partner zugeordnet und übersprungen. Mehrere Nettozahlungsziele in einer Rechnung machen die Nachricht unlesbar, statt eines stillschweigend zu verlieren.
+When reading: a multiplier is an ALC group with `PCD+1`; a discount with the code `SF` and `PCD+3` (as the fork writes it) stays a discount. References that only follow the contact (`RFF+VA`/`RFF+FC` from the fork's `setVatNumber`/`setCustomerVatNumber`) are assigned to no party and skipped. Several net payment terms in one invoice make the message unreadable instead of silently losing one.
 
-INVOIC in ITEK 3.5 läuft heute über den Fork. Die Lib schreibt dort dieselben Segmente in derselben Reihenfolge; geprüft ist das an echten Rechnungen (eine davon anonymisiert als `tests/fixtures/itek35/invoic-outbound.edi`), die gelesen und identisch zurückgeschrieben werden. Dazu gehören `BGM+380::89`, die Textreferenz als `HAE:89`, die Partnerfolge SU, WS, AB, ST, IV mit `RFF+VA`/`RFF+FC` am jeweiligen Partner und der Multiplikator `ALC+A++++SF` / `PCD+1` / `MOA+8` am Ende der Position.
+INVOIC in ITEK 3.5 is in production today through the fork. The library writes the same segments in the same order there; this is checked against real invoices (one of them anonymised as `tests/fixtures/itek35/invoic-outbound.edi`), which are read and written back identically. That includes `BGM+380::89`, the text reference as `HAE:89`, the party order SU, WS, AB, ST, IV with `RFF+VA`/`RFF+FC` on the respective party, and the multiplier `ALC+A++++SF` / `PCD+1` / `MOA+8` at the end of the line.
 
-## Rückgabeanfrage schreiben
+## Writing a return request
 
 ```php
 use Duesentrieb26\Edifact\Document\{ProductDateKind, ReturnRequest, ReturnRequestLine};
@@ -153,14 +157,14 @@ use Duesentrieb26\Edifact\Document\{ProductDateKind, ReturnRequest, ReturnReques
 $request = new ReturnRequest(
     number: 'RA-2026-0815',
     date: Date::day(new DateTimeImmutable('2026-12-01')),
-    supplier: new Party('4012345100006'),               // Hersteller
-    buyer: new Party('4012345300017'),                  // Großhändler
-    pickupAddress: new Party(names: ['Baustelle Nord'], street: 'Weg 1', city: 'Ulm', postcode: '89073', country: 'DE'),
+    supplier: new Party('4012345100006'),               // manufacturer
+    buyer: new Party('4012345300017'),                  // wholesaler
+    pickupAddress: new Party(names: ['Baustelle Nord'], street: 'Weg 1', city: 'Hof', postcode: '95028', country: 'DE'),
     lines: [new ReturnRequestLine(
         number: '1',
         quantity: '2',
         articleNumber: '900112',
-        serialNumbers: ['S1'], serialNumberRanges: [['S10', 'S19']],     // einzelne Nummern und eine Folge von/bis
+        serialNumbers: ['S1'], serialNumberRanges: [['S10', 'S19']],     // single numbers and a range from/to
         productDate: Date::year(2024), productDateKind: ProductDateKind::ConstructionYear,
         reason: '13I', reasonText: 'Transportschaden',
         deliveryNoteNumber: 'LS123456789', deliveryNoteLineNumber: '3',
@@ -170,14 +174,14 @@ $request = new ReturnRequest(
 $bytes = $edifact->write([$request], Profile::itek42(), $envelope);
 ```
 
-RETANN gibt es nur in ITEK 4.2 (EDIFACT D.07B). Der Großhändler fragt damit beim Hersteller an, ob Ware zurückgehen darf.
+RETANN exists only in ITEK 4.2 (EDIFACT D.07B). With it the wholesaler asks the manufacturer whether goods may be returned.
 
-- Pflicht sind Nummer, Hersteller und Großhändler je mit ID, mindestens eine Position und je Position eine numerische Positionsnummer, Artikelnummer, Menge und Rückgabegrund.
-- Die Abholadresse (`pickupAddress`) ist entweder eine ID (ein Lager des Händlers) oder eine vollständige Anschrift (zum Beispiel eine Baustelle). Liegt die Ware beim Großhändler selbst, bleibt sie weg.
-- Der Rückgabegrund ist der Code aus dem Guide (`12I` Qualität, `13I` Transportschaden, `17I` Falschbestellung, …; die Liste steht an `ReturnRequestLine::$reason`). Er ist ein String, kein Enum, weil die Liste des Guides sich widerspricht; beim Lesen kommt an, was der Partner gesendet hat.
-- Je Position gehen höchstens 45 Chargen- und Seriennummern. Lieferschein und Rechnung können je mit Nummer, Position und Datum genannt werden; Position oder Datum ohne Nummer ist ein Mangel.
+- Mandatory are the number, manufacturer and wholesaler each with an id, at least one line, and per line a numeric line number, an article number, a quantity and a reason for the return.
+- The pickup address (`pickupAddress`) is either an id (a warehouse of the wholesaler) or a complete address (a construction site, for example). If the goods are at the wholesaler's own premises, it is left out.
+- The reason for the return is the code from the guide (`12I` quality, `13I` transport damage, `17I` ordered by mistake, …; the list is at `ReturnRequestLine::$reason`). It is a string, not an enum, because the guide's list contradicts itself; reading returns what the partner sent.
+- At most 45 batch and serial numbers go on a line. Delivery note and invoice can each be given with number, line and date; a line or a date without a number is a problem.
 
-## Rückgabeanweisung schreiben
+## Writing a return instruction
 
 ```php
 use Duesentrieb26\Edifact\Document\{ReturnAction, ReturnActionKind, ReturnInstruction, ReturnInstructionLine, ReturnRejection};
@@ -187,7 +191,7 @@ $instruction = new ReturnInstruction(
     date: Date::day(new DateTimeImmutable('2026-12-02')),
     supplier: new Party('4012345100006'),
     buyer: new Party('4012345300017'),
-    carrier: new Party('4012345000009', additionalId: 'K77'),          // eigene Kundennummer beim Spediteur
+    carrier: new Party('4012345000009', additionalId: 'K77'),          // your own customer number at the carrier
     lines: [
         new ReturnInstructionLine(
             number: '1', quantity: '2', articleNumber: '900112',
@@ -195,7 +199,7 @@ $instruction = new ReturnInstruction(
             actions: [new ReturnAction(ReturnActionKind::PickupBySupplier, pickupDate: Date::day(new DateTimeImmutable('2026-12-10')))],
         ),
         new ReturnInstructionLine(
-            number: '2', quantity: '1', articleNumber: '957113',
+            number: '2', quantity: '1', articleNumber: '900113',
             requestNumber: 'RA-2026-0815', requestLineNumber: '2', requestDate: Date::day(new DateTimeImmutable('2026-12-01')),
             rejection: ReturnRejection::Excluded, rejectionReason: 'Sonderanfertigung',
         ),
@@ -205,16 +209,16 @@ $instruction = new ReturnInstruction(
 $bytes = $edifact->write([$instruction], Profile::itek42(), $envelope);
 ```
 
-RETINS gibt es nur in ITEK 4.2 (EDIFACT D.07B). Der Hersteller beantwortet damit eine Rückgabeanfrage Position für Position.
+RETINS exists only in ITEK 4.2 (EDIFACT D.07B). With it the manufacturer answers a return request line by line.
 
-- Pflicht sind Hersteller und Großhändler je mit ID, mindestens eine Position und je Position Positionsnummer, Artikelnummer, Menge sowie der Bezug auf die Anfrage (`requestNumber`, `requestLineNumber`, `requestDate`). Die Belegnummer ist laut Guide freiwillig.
-- Eine Position trägt eine Ablehnung (`Rejected`, `Excluded`), bis zu fünf Aktionen (`ReturnByWholesaler`, `DisposeByWholesaler`, `PickupBySupplier`, `FieldServiceContact`) oder beides. Ablehnungsgrund oder -text ohne Ablehnung ist ein Mangel.
-- Je Aktion gehen höchstens zwei der drei Datumsangaben Abholdatum, Rücklieferung von und Rücklieferung bis.
-- Die Rücklieferadresse (`returnAddress`) braucht Name und volle Anschrift; für die Abholadresse gilt dasselbe wie bei der Rückgabeanfrage.
-- Die Lib leitet die Anweisung nicht aus einer Anfrage ab; das ERP baut sie selbst.
-- Das Beispiel des Guides für das Datum der Anfrage, `DTM+171:311220000000:203`, ist kein Datum im Format 203 (`JJJJMMTTHHMM`, so auch der Text des Guides), sondern Tag-Monat-Jahr. Die Lib schreibt nach dem Text; eine Nachricht mit einem Datum wie im Beispiel ist unlesbar (`error`), weil sich Tag und Monat nicht sicher unterscheiden lassen.
+- Mandatory are manufacturer and wholesaler each with an id, at least one line, and per line the line number, article number, quantity and the reference to the request (`requestNumber`, `requestLineNumber`, `requestDate`). The document number is optional according to the guide.
+- A line carries a rejection (`Rejected`, `Excluded`), up to five actions (`ReturnByWholesaler`, `DisposeByWholesaler`, `PickupBySupplier`, `FieldServiceContact`) or both. A rejection reason or text without a rejection is a problem.
+- Per action at most two of the three dates go: pickup date, return delivery from and return delivery until.
+- The return address (`returnAddress`) needs a name and a full address; for the pickup address the same applies as in the return request.
+- The library does not derive the instruction from a request; the ERP builds it itself.
+- The guide's example for the date of the request, `DTM+171:311220000000:203`, is not a date in format 203 (`YYYYMMDDHHMM`, as the guide's text says too) but day-month-year. The library writes what the text says; a message with a date like the one in the example is unreadable (`error`), because day and month cannot be told apart reliably.
 
-## Zahlungsavis schreiben
+## Writing a remittance advice
 
 ```php
 use Duesentrieb26\Edifact\Document\{AdjustmentReferenceType, BankAccount, PaymentMeans, RemittanceAdvice, RemittanceDocumentType, RemittanceLine};
@@ -238,7 +242,7 @@ $advice = new RemittanceAdvice(
         new RemittanceLine(
             RemittanceDocumentType::Invoice, 'RE-2026-1002',
             invoiceAmount: '1000.00', remittedAmount: '950.42',
-            adjustmentReason: '9',                                      // Rechnungsfehler
+            adjustmentReason: '9',                                      // invoice error
             adjustedAmount: '950.42',
             adjustmentReferenceType: AdjustmentReferenceType::Order, adjustmentReferenceNumber: 'B-4711',
             adjustmentTexts: ['Position 3 wurde zum alten Preis berechnet'],
@@ -249,18 +253,18 @@ $advice = new RemittanceAdvice(
 $bytes = $edifact->write([$advice], Profile::itek42(), $envelope);
 ```
 
-REMADV gibt es nur in ITEK 4.2 (EDIFACT D.96B). Der Großhändler oder Zentralregulierer teilt dem Lieferanten damit mit, welche Belege eine Zahlung begleicht.
+REMADV exists only in ITEK 4.2 (EDIFACT D.96B). With it the wholesaler or the central settlement agent tells the supplier which documents a payment settles.
 
-- Pflicht sind Datum, Abrechnungszeitraum (`periodFrom` und `periodTo`, beide tagesgenau), Währung und Gesamtbetrag, je Beleg Art, Nummer und mindestens einer der vier Beträge. Die Avisnummer ist laut Guide freiwillig. `function` ist wie bei der Rechnung `Original`, `Cancellation` oder `Copy`.
-- Der Zeitraum geht als `DTM+263:2026110120261130:711` auf die Leitung, ohne Bindestrich, wie UN/EDIFACT den Code 711 festlegt.
-- Von einem Partner (`payee`, `payer`, `buyer`, `supplier`) werden nur die ID und der Ansprechpartner übertragen; Name und Anschrift kennt der Guide hier nicht. Ein Partner ohne ID ist ein Mangel. `buyer`, `supplier` und die Provision (`commission`) gibt es nur in der Zentralregulierung.
-- Eine Bank (`payerBank`, `payeeBank`) braucht Konto und Inhaber, nur die Bank-ID (BLZ oder BIC), oder beides.
-- Die Belegnummer wird unverändert übertragen und nie gekürzt; mehr als 35 Zeichen sind ein Mangel.
-- Je Beleg geht höchstens eine Korrektur. Ihr Grund (`adjustmentReason`) ist der Code des Guides, z. B. `16E` Skonto, `9` Rechnungsfehler, `ZZZ` bilateral vereinbart; berichtigter Betrag, Bezug und bis zu zehn Texte setzen ihn voraus.
-- Die Lib rechnet nichts: weder den Gesamtbetrag aus den Belegen noch den Überweisungsbetrag aus Rechnungsbetrag und Abzügen.
-- Beim Lesen wird der Zeitraum auch mit Bindestrich und als einzelner Tag (`DTM+263:…:102`, so das Beispiel des Guides) angenommen; Zeitraum, Währung und Gesamtbetrag dürfen fehlen und sind dann `null`.
+- Mandatory are the date, the settlement period (`periodFrom` and `periodTo`, both to the day), currency and total amount, and per document its type, its number and at least one of the four amounts. The advice number is optional according to the guide. `function` is `Original`, `Cancellation` or `Copy`, as for the invoice.
+- The period goes on the wire as `DTM+263:2026110120261130:711`, without a hyphen, as UN/EDIFACT defines code 711.
+- Of a party (`payee`, `payer`, `buyer`, `supplier`) only the id and the contact are transmitted; the guide knows no name and no address here. A party without an id is a problem. `buyer`, `supplier` and the commission (`commission`) exist only in central settlement.
+- A bank (`payerBank`, `payeeBank`) needs account and holder, only the bank id (bank code or BIC), or both.
+- The document number is transmitted unchanged and never cut; more than 35 characters are a problem.
+- At most one adjustment goes per document. Its reason (`adjustmentReason`) is the guide's code, e.g. `16E` cash discount, `9` invoice error, `ZZZ` mutually agreed; the adjusted amount, the reference and up to ten texts require it.
+- The library calculates nothing: neither the total amount from the documents nor the remitted amount from the invoice amount and the deductions.
+- When reading, the period is also accepted with a hyphen and as a single day (`DTM+263:…:102`, as in the guide's example); period, currency and total amount may be missing and are then `null`.
 
-## Lagerbestandsbericht schreiben
+## Writing an inventory report
 
 ```php
 use Duesentrieb26\Edifact\Document\{InventoryArticleKind, InventoryLine, InventoryOrder, InventoryQuantity, InventoryQuantityKind, InventoryReport};
@@ -270,8 +274,8 @@ $day = static fn (string $date): Date => Date::day(new DateTimeImmutable($date))
 $report = new InventoryReport(
     number: 'LB-2026-049',
     date: $day('2026-12-04'),
-    buyer: new Party('4012345300017'),                  // Großhändler
-    supplier: new Party('4012345100006'),               // Hersteller
+    buyer: new Party('4012345300017'),                  // wholesaler
+    supplier: new Party('4012345100006'),               // manufacturer
     lines: [
         new InventoryLine(
             number: '1', articleKind: InventoryArticleKind::Stock, articleNumber: '900112',
@@ -292,25 +296,25 @@ $report = new InventoryReport(
 $bytes = $edifact->write([$report], Profile::itek42(), $envelope);
 ```
 
-INVRPT gibt es nur in ITEK 4.2 (EDIFACT D.96B). Der Großhändler meldet dem Hersteller damit Bestände und Bewegungen je Artikel (`type`: `Report`, `StockOnly`); mit `SupplierReport` geht der Bericht vom Hersteller an den Großhändler.
+INVRPT exists only in ITEK 4.2 (EDIFACT D.96B). With it the wholesaler reports stock and movements per article to the manufacturer (`type`: `Report`, `StockOnly`); with `SupplierReport` the report goes from the manufacturer to the wholesaler.
 
-- Pflicht sind Nummer, Datum, Großhändler (`buyer`) und Hersteller (`supplier`) je mit ID, je Position Positionsnummer, Artikelart (`Project`, `Commission`, `Stock`) und Artikelnummer. Der Warenempfänger (`consignee`) braucht ID, Name und volle Anschrift. Positionen und Mengen selbst sind laut Guide freiwillig.
-- Lagerort (`storageLocation`), Lagerplatz (`storageBin`) und `gtin` setzen die Artikelnummer des Großhändlers (`buyerArticleNumber`) voraus. Ein Bezug auf Objekt oder Bestellung (`referenceNumber`) braucht seine Position (`referenceLineNumber`).
-- Jede Menge hat eine Art. Von ihr hängt ab, welche Angaben sie trägt; Angaben, die nicht zur Art passen, sind ein Mangel:
+- Mandatory are number, date, wholesaler (`buyer`) and manufacturer (`supplier`) each with an id, and per line the line number, the article kind (`Project`, `Commission`, `Stock`) and the article number. The consignee (`consignee`) needs an id, a name and a full address. Lines and quantities themselves are optional according to the guide.
+- Storage location (`storageLocation`), storage bin (`storageBin`) and `gtin` require the wholesaler's article number (`buyerArticleNumber`). A reference to a project or an order (`referenceNumber`) needs its line (`referenceLineNumber`).
+- Every quantity has a kind. The kind decides which details the quantity carries; details that do not fit the kind are a problem:
 
-| Mengenart | Angaben |
+| Quantity kind | Details |
 |---|---|
-| `Backlog`, `Stock`, `Reserved`, `MonthlyDemand`, `ReturnToSupplier`, `MinimumStock`, `MaximumStock` | keine |
-| `OpenOrders` | `orders`: bis zu zehn Bestellungen (Nummer, Position, Datum) |
-| `GoodsReceived`, `Sold` | Meldezeitraum: `periodFrom`, `periodTo` oder beides |
-| `PlannedTransferOut`, `PlannedTransferIn`, `TransferOut`, `TransferIn` | `direction`, ein bis fünf `locations` (Kennung und Bezeichnung), `movementDate`; alle Pflicht |
+| `Backlog`, `Stock`, `Reserved`, `MonthlyDemand`, `ReturnToSupplier`, `MinimumStock`, `MaximumStock` | none |
+| `OpenOrders` | `orders`: up to ten orders (number, line, date) |
+| `GoodsReceived`, `Sold` | reporting period: `periodFrom`, `periodTo` or both |
+| `PlannedTransferOut`, `PlannedTransferIn`, `TransferOut`, `TransferIn` | `direction`, one to five `locations` (id and name), `movementDate`; all mandatory |
 
-- Die Richtung einer Umlagerung (`InventoryDirection::Out`/`In`) leitet die Lib nicht aus der Mengenart ab. Die Kennung eines Lagerorts ist eine GLN oder mit `PartyIdType::Bilateral` eine vereinbarte Nummer.
-- Mengen gehen in der Reihenfolge der Liste auf die Leitung; je Position und Gruppe der Tabelle höchstens 999.
-- Der Guide verlangt: Wird das VMI-Kennzeichen eines Artikels abgeschaltet, ist er noch einmal mit Mindest- und Maximalbestand 0 zu senden. Das macht das ERP, nicht die Lib.
-- Beim Lesen wird eine Menge mit unbekannter Art samt ihren Folgesegmenten übersprungen. Angaben, die nicht zur Art passen (etwa ein Lagerort hinter einem Lagerbestand), bleiben an der Menge.
+- The library does not derive the direction of a stock transfer (`InventoryDirection::Out`/`In`) from the quantity kind. The id of a storage location is a GLN or, with `PartyIdType::Bilateral`, an agreed number.
+- Quantities go on the wire in the order of the list; at most 999 per line and group of the table.
+- The guide demands: when the VMI flag of an article is switched off, the article is to be sent once more with minimum and maximum stock 0. That is the ERP's job, not the library's.
+- When reading, a quantity of an unknown kind is skipped together with the segments that follow it. Details that do not fit the kind (a storage location after a stock quantity, say) stay on the quantity.
 
-## Verkaufsbericht schreiben
+## Writing a sales report
 
 ```php
 use Duesentrieb26\Edifact\Document\{Sale, SalesLine, SalesLocation, SalesReport};
@@ -321,15 +325,15 @@ $report = new SalesReport(
     name: 'Verkäufe November 2026',
     periodFrom: $day('2026-11-01'),
     periodTo: $day('2026-11-30'),
-    supplier: new Party('4012345100006'),               // Hersteller
-    buyer: new Party('4012345300017'),                  // Großhändler
+    supplier: new Party('4012345100006'),               // manufacturer
+    buyer: new Party('4012345300017'),                  // wholesaler
     locations: [
         new SalesLocation(id: '4012345300024', name: 'Niederlassung Süd', lines: [
             new SalesLine(
                 number: '1', articleNumber: '900112', buyerArticleNumber: 'GH-77',
                 revenue: '1234.50', salesVolume: '7',
                 sales: [
-                    new Sale('5', customer: new Party('K-1001', names: ['Bad und Heizung GmbH'], city: 'Ulm'),
+                    new Sale('5', customer: new Party('K-1001', names: ['Bad und Heizung GmbH'], city: 'Hof'),
                         deliveryNoteDate: $day('2026-11-17'), deliveryNoteNumber: 'LS-8812', invoiceNumber: 'R-4711'),
                     new Sale('2', deliveryNoteNumber: 'LS-8840'),
                 ],
@@ -343,256 +347,256 @@ $report = new SalesReport(
 $bytes = $edifact->write([$report], Profile::itek42(), $envelope);
 ```
 
-SLSRPT gibt es nur in ITEK 4.2 (EDIFACT D.07B). Der Großhändler meldet dem Hersteller damit, was er je Verkaufsort und Artikel verkauft hat (`type`: `Report`, für Artikelsets `ArticleSets`; `function`: `Original`, `Addition`, `Replacement`).
+SLSRPT exists only in ITEK 4.2 (EDIFACT D.07B). With it the wholesaler reports to the manufacturer what it sold per sales location and article (`type`: `Report`, for article sets `ArticleSets`; `function`: `Original`, `Addition`, `Replacement`).
 
-- Pflicht sind Nummer, Datum, Bezeichnung (`name`), Hersteller (`supplier`) und Großhändler (`buyer`) je mit ID, je Verkaufsort die Kennung, je Position Positionsnummer und Artikelnummer. Der Meldezeitraum (`periodFrom`, `periodTo`) ist freiwillig.
-- Positionen stehen immer in einem Verkaufsort (`SalesLocation`). Seine Kennung ist eine GLN oder mit `PartyIdType::Bilateral` eine vereinbarte Nummer; laut Guide entspricht der Verkaufsort dem Großhändler.
-- Die Artikelnummer der Position darf hier auch die des Großhändlers (`ArticleNumberType::Buyer`) oder eine Produktgruppe (`ProductGroup`) sein. Dazu kommen `buyerArticleNumber`, `gtin`, `batchNumbers`, `serialNumbers` und die Warengruppe (`productGroup`).
-- Ein Verkauf (`Sale`) trägt Menge und Einheit, den Käufer (`customer`), Lieferschein- und Rechnungsdatum und höchstens zwei der vier Nummern `quoteNumber`, `deliveryNoteNumber`, `supplierProcessNumber`, `invoiceNumber`. Je Position sind höchstens 999 Verkäufe erlaubt; hat ein Artikel mehr, teilt das ERP ihn auf mehrere Positionen auf.
-- Vom Käufer gehen Kennung, Name und Anschrift auf die Leitung. Die Art der Kennung (`idType`) überträgt der Guide nicht: Zurückgelesen gilt sie als GLN. Ein Ansprechpartner am Käufer ist ein Mangel.
-- Umsatz (`revenue`, `totalRevenue`) und Absatz (`salesVolume`, `totalSalesVolume`) rechnet die Lib nicht aus den Verkäufen; sie überträgt, was im Beleg steht.
-- Beim Lesen kommen Positionen, vor denen kein Verkaufsort steht, in einen Verkaufsort ohne Kennung; verloren geht keine. Eine Menge, die kein Verkauf ist, wird samt ihren Folgesegmenten übersprungen.
-- Ein großer Bericht braucht Speicher: Beim Schreiben sind es rund 9 MB je 1000 Verkäufe mit Käufer, Datum und Nummer (gemessen: 186 MB für 20 000). Mit dem PHP-Standard von 128 MB ist bei etwa 13 000 Verkäufen Schluss; darüber `memory_limit` anheben oder auf mehrere Berichte verteilen.
+- Mandatory are number, date, name (`name`), manufacturer (`supplier`) and wholesaler (`buyer`) each with an id, per sales location its id, and per line the line number and the article number. The reporting period (`periodFrom`, `periodTo`) is optional.
+- Lines always sit in a sales location (`SalesLocation`). Its id is a GLN or, with `PartyIdType::Bilateral`, an agreed number; according to the guide the sales location corresponds to the wholesaler.
+- The article number of a line may here also be the wholesaler's (`ArticleNumberType::Buyer`) or a product group (`ProductGroup`). In addition there are `buyerArticleNumber`, `gtin`, `batchNumbers`, `serialNumbers` and the product group of the line (`productGroup`).
+- A sale (`Sale`) carries quantity and unit, the customer (`customer`), delivery note and invoice date and at most two of the four numbers `quoteNumber`, `deliveryNoteNumber`, `supplierProcessNumber`, `invoiceNumber`. At most 999 sales are allowed per line; if an article has more, the ERP splits it over several lines.
+- Of the customer, the id, name and address go on the wire. The guide does not transmit the kind of the id (`idType`): read back, it counts as a GLN. A contact on the customer is a problem.
+- The library does not calculate revenue (`revenue`, `totalRevenue`) and sales volume (`salesVolume`, `totalSalesVolume`) from the sales; it transmits what the document says.
+- When reading, lines that no sales location precedes go into a sales location without an id; none is lost. A quantity that is not a sale is skipped together with the segments that follow it.
+- A large report needs memory: writing takes about 9 MB per 1000 sales with customer, date and number (measured: 186 MB for 20,000). With PHP's default of 128 MB the limit is at about 13,000 sales; above that, raise `memory_limit` or split the report into several.
 
-## Datei einlesen
+## Reading a file
 
 ```php
 $interchange = $edifact->read($bytes);
 
-$interchange->envelope->sender;                 // Angaben aus dem UNB
+$interchange->envelope->sender;                 // what the UNB says
 foreach ($interchange->messages as $message) {
     if ($message->error !== null) {
-        // Diese Nachricht war nicht lesbar; die anderen der Datei sind trotzdem da.
+        // This message could not be read; the others of the file are there nevertheless.
         error_log($message->error->getMessage());
         continue;
     }
-    $message->document;                         // z. B. Order, ReturnRequest, RemittanceAdvice, InventoryReport, SalesReport
+    $message->document;                         // e.g. Order, ReturnRequest, RemittanceAdvice, InventoryReport, SalesReport
     $message->profile;                          // 'ITEK35' | 'ITEK42'
-    $message->segments;                         // Rohsegmente, zum Protokollieren und Nachschlagen
+    $message->segments;                         // raw segments, for logging and looking things up
 }
 ```
 
-- Gelesen wird nachsichtig: Segmente, die der Guide nicht kennt, werden übersprungen, ebenso ein Preis mit unbekanntem Qualifier. Sie stehen weiter in `$message->segments`.
-- Die Artikelnummern-Typen `BP` und `SG` des Verkaufsberichts liest jeder Nachrichtentyp (`ArticleNumberType::Buyer`, `ProductGroup`); nur das Schreiben weist sie außerhalb des Verkaufsberichts ab.
-- Geraten wird nicht: Eine unbekannte Bestellart, ein unbekannter Artikelnummern-Typ, eine Position ohne Menge (außer im Lagerbestandsbericht und im Verkaufsbericht, dort sind Mengen und Verkäufe freiwillig), eine Zahl wie `1.234,56` oder ein ungültiges Datum machen die Nachricht unlesbar (`error`). Eine `0` ist ein Wert, kein fehlender: eine Partner-ID `0` oder ein Zahlungsziel von `0` Tagen bleibt erhalten. Eine Partner-ID mit unbekanntem Herausgeber-Code wird als `Bilateral` gelesen, nicht als GLN.
-- Eine einzelne unlesbare Nachricht kommt mit `document = null` und gesetztem `error` zurück. Nur wenn die Datei als Ganzes kaputt ist (kein UNB/UNZ, zwei Übertragungsdateien in einem Text), wirft `read()` eine `SyntaxException`.
-- Ein falscher Zähler in `UNT` (Segmente) oder `UNZ` (Nachrichten) oder eine Referenz dort, die nicht zu `UNH` bzw. `UNB` passt, bricht das Lesen nicht ab, weil `UNH`/`UNT` die Nachrichten eindeutig abgrenzen; Partner haben echte Bestellungen mit `UNT+0` und `UNZ+0` geschickt. Beides steht als Hinweis in `$interchange->warnings` (sonst leer); wer verlorene Segmente oder Nachrichten erkennen will, wertet das aus.
-- Fehlt der Anwendungscode im UNH oder ist er unbekannt, greift ein Rückfallprofil: `$edifact->read($bytes, Profile::itek35())`. `$message->profile` enthält immer den Code aus der Nachricht, also dann `''` oder den unbekannten Code.
-- Die Registriernummer (`RFF+XA`) wird nur hinter dem Lieferanten (`NAD+SU`) als `supplierRegistrationNumber` gelesen, hinter einem anderen Partner wird sie übersprungen. Ein Skontosatz wird als `PCD+12` und als `PCD+22` gelesen (der 4.2-Guide nennt im Text `22`, im Beispiel `12`).
-- Ein Leerzeichen als Freigabezeichen im `UNA` bedeutet „kein Freigabezeichen".
-- Zahlen werden mit Komma oder Punkt als Dezimalzeichen angenommen, unabhängig vom UNA (Partner senden beides); in den Belegen steht immer ein Punkt.
-- Ein langer Positionstext, der beim Schreiben auf mehrere IMD-Segmente umbrochen wurde, kommt als mehrere Einträge in `texts` zurück. Die zwei Textteile eines IMD werden mit Leerzeichen verbunden, wenn der erste kürzer als 35 Zeichen ist (Trennung an der Wortgrenze), sonst direkt aneinandergehängt (Trennung nach Position).
+- Reading is lenient: segments the guide does not know are skipped, and so is a price with an unknown qualifier. They are still in `$message->segments`.
+- The article number types `BP` and `SG` of the sales report are read by every message type (`ArticleNumberType::Buyer`, `ProductGroup`); only writing rejects them outside the sales report.
+- Nothing is guessed: an unknown order type, an unknown article number type, a line without a quantity (except in the inventory report and the sales report, where quantities and sales are optional), a number like `1.234,56` or an invalid date make the message unreadable (`error`). A `0` is a value, not a missing one: a party id `0` or a payment term of `0` days is kept. A party id with an unknown agency code is read as `Bilateral`, not as a GLN.
+- A single unreadable message comes back with `document = null` and `error` set. Only if the file as a whole is broken (no UNB/UNZ, two interchanges in one text) does `read()` throw a `SyntaxException`.
+- A wrong counter in `UNT` (segments) or `UNZ` (messages), or a reference there that does not match `UNH` or `UNB`, does not abort reading, because `UNH`/`UNT` delimit the messages unambiguously; partners have sent real orders with `UNT+0` and `UNZ+0`. Both are noted in `$interchange->warnings` (empty otherwise); whoever wants to detect lost segments or messages evaluates that.
+- If the association assigned code in the UNH is missing or unknown, a fallback profile applies: `$edifact->read($bytes, Profile::itek35())`. `$message->profile` always holds the code from the message, so in that case `''` or the unknown code.
+- The registration number (`RFF+XA`) is read as `supplierRegistrationNumber` only after the supplier (`NAD+SU`); after any other party it is skipped. A cash discount rate is read as `PCD+12` and as `PCD+22` (the 4.2 guide says `22` in its text and `12` in its example).
+- A space as the release character in the `UNA` means "no release character".
+- Numbers are accepted with a comma or a point as the decimal mark, whatever the UNA says (partners send both); in the documents it is always a point.
+- A long line text that was wrapped over several IMD segments when it was written comes back as several entries in `texts`. The two text parts of an IMD are joined with a space if the first is shorter than 35 characters (split at a word boundary), otherwise directly (split by position).
 
-## Zeichensatz und Umschlag
+## Character set and envelope
 
-- Partner senden ISO-8859-1 und UTF-8, beides unter der Angabe `UNOC`. Der Leser erkennt die Kodierung an den Bytes; `$interchange->envelope->charset` sagt, was es war.
-- Geschrieben wird ISO-8859-1. Für Partner, die UTF-8 erwarten: `new Envelope(..., charset: 'UTF-8')`.
-- Zeichen, die es in ISO-8859-1 nicht gibt, werden ersetzt: `€` → `EUR`, typografische Striche und Anführungszeichen → ASCII, alles andere → `?`. In Namen und Freitexten werden `€` und `…` auch bei UTF-8 ersetzt, weil der Umschlag in jedem Fall `UNOC` angibt.
-- `Envelope::$createdAt` ist beim Schreiben „jetzt", wenn nichts angegeben ist. `test: true` setzt das Testkennzeichen im UNB.
-- Nachrichten werden im UNH mit `1`, `2`, … nummeriert.
+- Partners send ISO-8859-1 and UTF-8, both declared as `UNOC`. The reader detects the encoding from the bytes; `$interchange->envelope->charset` says which it was.
+- Writing produces ISO-8859-1. For partners who expect UTF-8: `new Envelope(..., charset: 'UTF-8')`.
+- Characters that do not exist in ISO-8859-1 are replaced: `€` → `EUR`, typographic dashes and quotation marks → ASCII, everything else → `?`. In names and free texts `€` and `…` are replaced for UTF-8 too, because the envelope declares `UNOC` in any case.
+- `Envelope::$createdAt` is "now" when writing if nothing is given. `test: true` sets the test indicator in the UNB.
+- Messages are numbered `1`, `2`, … in the UNH.
 
-## Datum
+## Dates
 
 ```php
-Date::day(new DateTimeImmutable('2026-12-01'));          // DTM-Format 102
+Date::day(new DateTimeImmutable('2026-12-01'));          // DTM format 102
 Date::minute(new DateTimeImmutable('2026-12-01 08:30')); // 203
-Date::week(2026, 49);                                    // 616, Lieferwoche
-Date::year(2024);                                        // 602, Bau- oder Eichjahr
+Date::week(2026, 49);                                    // 616, delivery week
+Date::year(2024);                                        // 602, year of construction or calibration
 ```
 
-Jeder Nachrichtentyp schreibt ein Datum nur in den Formaten, die sein Guide an dieser Stelle nennt; alles andere ist ein Mangel. Bei Rückgabeanfrage, Rückgabeanweisung, Zahlungsavis, Lagerbestandsbericht und Verkaufsbericht gilt: Tagesgenau (`Date::day`) sind Belegdatum, Meldezeitraum, Bewegungsdatum, das Datum einer Bestellung im Lagerbestandsbericht und das eines Belegs im Zahlungsavis. Tag oder Minute (`Date::minute`) gehen bei den Daten von Lieferschein, Rechnung und Rückgabeanfrage sowie bei Abholung und Rücklieferung. Das Produktdatum der Rückgabeanfrage ist ein Tag oder ein Jahr.
+Every message type writes a date only in the formats its guide lists at that place; anything else is a problem. For return request, return instruction, remittance advice, inventory report and sales report: the document date, the reporting period, the movement date, the date of an order in the inventory report and that of a document in the remittance advice are a day (`Date::day`). A day or a minute (`Date::minute`) go for the dates of delivery note, invoice and return request and for pickup and return delivery. The product date of the return request is a day or a year.
 
-Bei Bestellung, Bestellbestätigung, Liefermeldung und Rechnung:
+For order, order response, despatch advice and invoice:
 
-| Datum | ITEK 3.5 | ITEK 4.2 |
+| Date | ITEK 3.5 | ITEK 4.2 |
 |---|---|---|
-| Bestellung: Belegdatum | Tag, Woche, Minute | Tag |
-| Bestellung: Liefertermine (Kopf und Position) | Tag, Woche, Minute | Tag, Woche, Minute |
-| Bestellbestätigung: Belegdatum | Tag, Woche, Minute | Tag |
-| Bestellbestätigung: Liefertermine | Tag, Woche, Minute | Tag, Woche, Minute |
-| Bestellbestätigung: Termin einer Teillieferung | Tag, Woche, Minute | Tag, Woche |
-| Bestellbestätigung: Datum von Bestellung, Vorgang, Projekt | Tag, Woche, Minute (Bestelldatum der Position) | Tag |
-| Liefermeldung: Belegdatum | Tag, Minute | Tag |
-| Liefermeldung: Liefertermine | Tag, Minute | Tag |
-| Liefermeldung: Datum von Bestellung und Lieferschein | (nicht übertragen) | Tag |
-| Liefermeldung: Nachliefertermin | Tag, Woche | Tag, Woche |
-| Rechnung: jedes Datum | Tag | Tag |
+| Order: document date | day, week, minute | day |
+| Order: delivery dates (header and line) | day, week, minute | day, week, minute |
+| Order response: document date | day, week, minute | day |
+| Order response: delivery dates | day, week, minute | day, week, minute |
+| Order response: date of a partial delivery | day, week, minute | day, week |
+| Order response: date of order, process, project | day, week, minute (order date of the line) | day |
+| Despatch advice: document date | day, minute | day |
+| Despatch advice: delivery dates | day, minute | day |
+| Despatch advice: date of order and delivery note | (not transmitted) | day |
+| Despatch advice: backorder date | day, week | day, week |
+| Invoice: every date | day | day |
 
-Gelesen wird in diesen vier Nachrichtentypen jedes der vier Formate an jeder Stelle. Ein gelesener Beleg, dessen Partner ein Format außerhalb des Guides gesendet hat, lässt sich deshalb nicht unverändert wieder schreiben.
+In these four message types every one of the four formats is read at every place. A document that was read and whose partner sent a format outside the guide can therefore not be written back unchanged.
 
-Der 3.5-Guide nennt für Bestellung und Bestellbestätigung die Formate je Segment, nicht je Datumsart; deshalb ist dort auch beim Belegdatum eine Woche zulässig. Zwei Stellen kennt der 3.5-Guide nicht: das Bestelldatum an der Position der Bestellbestätigung und den Liefertermin an der Position der Liefermeldung. Für sie gelten die Formate des Kopfes.
+The 3.5 guide lists the formats for order and order response per segment, not per kind of date; that is why a week is allowed there for the document date too. Two places are unknown to the 3.5 guide: the order date on the line of the order response and the delivery date on the line of the despatch advice. The formats of the header apply to them.
 
-## Neuen Nachrichtentyp ergänzen
+## Adding a message type
 
-1. Belegklasse unter `src/Document/` anlegen (schlichte Klasse, öffentliche typisierte Eigenschaften).
-2. Je Profil einen Übersetzer schreiben, der `MessageTranslator` implementiert: `toSegments()` in der Reihenfolge des Guides, `fromSegments()` für den Rückweg. Gemeinsame Segmente (NAD, CTA/COM, DTM, RFF, FTX, IMD, PIA, ALC) liefert `Profile\Itek\Segments`.
-3. In `Profile::itek35()` bzw. `Profile::itek42()` eintragen.
+1. Create a document class under `src/Document/` (a plain class with public typed properties).
+2. Write one translator per profile that implements `MessageTranslator`: `toSegments()` in the order of the guide, `fromSegments()` for the way back. Shared segments (NAD, CTA/COM, DTM, RFF, FTX, IMD, PIA, ALC) come from `Profile\Itek\Segments`.
+3. Register it in `Profile::itek35()` or `Profile::itek42()`.
 
-Die EDIFACT-Version gehört zum Übersetzer (`version()`), nicht zum Profil: RETANN 4.2 nutzt zum Beispiel D.07B.
+The EDIFACT version belongs to the translator (`version()`), not to the profile: RETANN 4.2 uses D.07B, for example.
 
-Ohne die Lib zu ändern, etwa aus dem ERP heraus:
+Without changing the library, from the ERP for instance:
 
 ```php
 $profile = Profile::itek42()->with(new MyPricatTranslator());
 $edifact = new Edifact([Profile::itek35(), $profile]);
 ```
 
-## Eigenes Profil anmelden
+## Registering your own profile
 
 ```php
 $profile = new Profile('MYSUB1', [new MyOrdersTranslator()], aliases: ['MYSUB0']);
 $edifact = new Edifact([Profile::itek35(), Profile::itek42(), $profile]);
 
 $edifact->write([$order], $profile, $envelope);   // UNH+1+ORDERS:D:96B:UN:MYSUB1
-$edifact->read($bytes);                           // erkennt MYSUB1 und MYSUB0
+$edifact->read($bytes);                           // recognises MYSUB1 and MYSUB0
 ```
 
-## `Order`: welches Profil überträgt was
+## `Order`: which profile transmits what
 
-| Feld | ITEK 3.5 | ITEK 4.2 |
+| Field | ITEK 3.5 | ITEK 4.2 |
 |---|---|---|
-| `number`, `type` | `BGM` | `BGM`; zusätzlich `SupplierInitiated`, `ExceptionPickup`, `QuickPick`, `SpecialDropShipment` |
+| `number`, `type` | `BGM` | `BGM`; additionally `SupplierInitiated`, `ExceptionPickup`, `QuickPick`, `SpecialDropShipment` |
 | `date` | `DTM+4` | `DTM+137` |
-| `deliveryDates` | das erste mit `Requested`/`Fixed` | höchstens 2, auch `Earliest`/`Latest` |
+| `deliveryDates` | the first with `Requested`/`Fixed` | at most 2, also `Earliest`/`Latest` |
 | `deliveryMode` | `IMD+++EL::89` | `IMD+++EL` |
-| `text`, `carrierNote` | `FTX+ORI`, `FTX+DIN` (5 × 70 Zeichen) | ebenso |
-| `supplierProcessNumber`, `projectNumber`, `projectName`, `collectiveOrderNumber` | `RFF+ACE`, `AEP`, `AFO`/`AFP`, `ACD` | ebenso |
-| `branchNumber`, `callOffOrderNumber` | `RFF+AAS`, `RFF+CO` | nicht übertragen |
-| `alreadyTransmitted`, `alreadyTransmittedReference` | `RFF+ZZZ` („Vorgang bereits übermittelt": nicht doppelt anlegen) | nicht übertragen |
-| `supplier`, `buyer`, `shipTo` | `NAD+SU`, `WS`, `ST` | ebenso. `buyer` oder `consignee` ist Pflicht; `supplier` und `buyer` brauchen eine ID; `shipTo` ist Pflicht bei Streckenbestellung und braucht Name und volle Adresse |
-| `consignee` | nicht übertragen | `NAD+DP`, braucht ID, Name und volle Adresse |
-| `Contact::$web` | `COM+…:AH` | nicht übertragen |
-| `currency` | `CUX` | `CUX`, Pflicht sobald Preise übertragen werden |
-| `transportMode`, `deliveryTerms` | `TDT`, `TOD` | nicht übertragen |
-| `allowances` | höchstens 2 | höchstens 2 |
-| Zeile: `number` | bis 6 Zeichen | 1 bis 6 Ziffern |
-| Zeile: `articleNumber` | `MF`, `EN` | `MF`, `EN`, `BA` |
-| Zeile: `variantArticleNumber` | `PIA+1+…:GA::89` | `PIA+1+…:GA` |
-| Zeile: `specification`, `texts`, `generatedText`, `features` | `IMD` mit `::89`; höchstens 79 Merkmale | `IMD` ohne `89`; höchstens 79 Merkmale |
-| Zeile: `deliveryDates` | das erste mit `Requested`/`Fixed` | höchstens 2 |
-| Zeile: `price` | `PRI` | ebenso |
-| Zeile: `supplierLineNumber` | `RFF+LI` | `RFF+LI` |
-| Zeile: `callOffOrderNumber` | `RFF+CO` | nicht übertragen |
-| Zeile: `quoteNumber`, `supplierProcessNumber`/`-Line` | nicht übertragen | `RFF+AAG`, `RFF+ACE`; zusammen mit `LI` höchstens 2 |
-| Zeile: `allowances` | höchstens 2 | höchstens 2 |
+| `text`, `carrierNote` | `FTX+ORI`, `FTX+DIN` (5 × 70 characters) | same |
+| `supplierProcessNumber`, `projectNumber`, `projectName`, `collectiveOrderNumber` | `RFF+ACE`, `AEP`, `AFO`/`AFP`, `ACD` | same |
+| `branchNumber`, `callOffOrderNumber` | `RFF+AAS`, `RFF+CO` | not transmitted |
+| `alreadyTransmitted`, `alreadyTransmittedReference` | `RFF+ZZZ` ("process already transmitted": do not create it twice) | not transmitted |
+| `supplier`, `buyer`, `shipTo` | `NAD+SU`, `WS`, `ST` | same. `buyer` or `consignee` is mandatory; `supplier` and `buyer` need an id; `shipTo` is mandatory for a drop shipment order and needs a name and a full address |
+| `consignee` | not transmitted | `NAD+DP`, needs an id, a name and a full address |
+| `Contact::$web` | `COM+…:AH` | not transmitted |
+| `currency` | `CUX` | `CUX`, mandatory as soon as prices are transmitted |
+| `transportMode`, `deliveryTerms` | `TDT`, `TOD` | not transmitted |
+| `allowances` | at most 2 | at most 2 |
+| Line: `number` | up to 6 characters | 1 to 6 digits |
+| Line: `articleNumber` | `MF`, `EN` | `MF`, `EN`, `BA` |
+| Line: `variantArticleNumber` | `PIA+1+…:GA::89` | `PIA+1+…:GA` |
+| Line: `specification`, `texts`, `generatedText`, `features` | `IMD` with `::89`; at most 79 features | `IMD` without `89`; at most 79 features |
+| Line: `deliveryDates` | the first with `Requested`/`Fixed` | at most 2 |
+| Line: `price` | `PRI` | same |
+| Line: `supplierLineNumber` | `RFF+LI` | `RFF+LI` |
+| Line: `callOffOrderNumber` | `RFF+CO` | not transmitted |
+| Line: `quoteNumber`, `supplierProcessNumber`/`-Line` | not transmitted | `RFF+AAG`, `RFF+ACE`; together with `LI` at most 2 |
+| Line: `allowances` | at most 2 | at most 2 |
 
-Nicht abgebildet und beim Lesen übersprungen: `LOC` (Bestimmungsbahnhof) aus ITEK 3.5.
+Not mapped and skipped when reading: `LOC` (destination railway station) from ITEK 3.5.
 
-## `OrderResponse`: welches Profil überträgt was
+## `OrderResponse`: which profile transmits what
 
-| Feld | ITEK 3.5 | ITEK 4.2 |
+| Field | ITEK 3.5 | ITEK 4.2 |
 |---|---|---|
-| `number`, `type`, `isChange` | `BGM+231+…[+4]` | ebenso |
-| `date` | `DTM+4` (der Guide nennt es „Bestelldatum"; das ERP sendet dort heute das Datum der Bestätigung, die Lib ebenso) | `DTM+137` |
+| `number`, `type`, `isChange` | `BGM+231+…[+4]` | same |
+| `date` | `DTM+4` (the guide calls it "order date"; the ERP sends the date of the confirmation there today, and so does the library) | `DTM+137` |
 | `orderNumber` | `RFF+VN` | `RFF+ON` |
-| `orderDate` | nicht übertragen (nur je Zeile) | `DTM+171` nach `RFF+ON`, Pflicht wenn `orderNumber` gesetzt ist |
-| `deliveryDates` (Kopf) | das erste (`2`, `17`, `133`) | nicht übertragen |
-| `deliveryDateUnknown` (Kopf) | `DTM+999` nach dem Belegdatum | nicht übertragen |
+| `orderDate` | not transmitted (only per line) | `DTM+171` after `RFF+ON`, mandatory when `orderNumber` is set |
+| `deliveryDates` (header) | the first (`2`, `17`, `133`) | not transmitted |
+| `deliveryDateUnknown` (header) | `DTM+999` after the document date | not transmitted |
 | `deliveryMode` | `IMD+++VL::89` | `IMD+++VL` |
-| `text`, `carrierNote` | `FTX+ORI`, `FTX+DIN` | ebenso |
-| `legalText` | nicht übertragen | `FTX+OSI` |
-| `supplierProcessNumber`, `projectNumber`, `projectName` | `RFF+ACE`, `AEP`, `AFO`/`AFP` | ebenso |
-| `supplierProcessDate`, `projectDate` | nicht übertragen | `DTM+171` nach dem jeweiligen `RFF` |
-| `branchNumber`, `callOffOrderNumber`, `collectiveOrderNumber` | `RFF+AAS`, `CO`, `ACD` | nicht übertragen |
-| `supplier`, `buyer`, `shipTo` | `NAD+SU`, `WS`, `ST` | ebenso |
-| `supplierRegistrationNumber` | `RFF+XA` nach `NAD+SU` | ebenso |
-| `consignee` | nicht übertragen | `NAD+DP` |
+| `text`, `carrierNote` | `FTX+ORI`, `FTX+DIN` | same |
+| `legalText` | not transmitted | `FTX+OSI` |
+| `supplierProcessNumber`, `projectNumber`, `projectName` | `RFF+ACE`, `AEP`, `AFO`/`AFP` | same |
+| `supplierProcessDate`, `projectDate` | not transmitted | `DTM+171` after the respective `RFF` |
+| `branchNumber`, `callOffOrderNumber`, `collectiveOrderNumber` | `RFF+AAS`, `CO`, `ACD` | not transmitted |
+| `supplier`, `buyer`, `shipTo` | `NAD+SU`, `WS`, `ST` | same |
+| `supplierRegistrationNumber` | `RFF+XA` after `NAD+SU` | same |
+| `consignee` | not transmitted | `NAD+DP` |
 | `currency` | `CUX` | `CUX` |
-| `transportMode`, `deliveryTerms` | `TDT`, `TOD` | nicht übertragen |
-| `allowances` | ALC mit PCD/MOA | höchstens 2 |
-| Zeile: `number`, `action`, `articleNumber` | `LIN`; Artikelnummer oder Spezifizierung | `LIN`; number 1 bis 6 Ziffern, Artikelnummer Pflicht |
-| Zeile: `specification`, `texts` | `IMD+++SP:::`, `IMD+++ZU:::` (wie der Fork ohne `89`) | ebenso |
-| Zeile: `quantity`, `unit` | `QTY+12` | ebenso |
-| Zeile: `deliveryDates` | bis zu 2 (`2`, `17`, `133`) | höchstens 3, auch `63`/`64` |
-| Zeile: `deliveryDateUnknown` | `DTM+999` | `DTM+999` |
-| Zeile: `prices` | `PRI`, höchstens 2 | ebenso |
-| Zeile: `orderNumber`, `orderLineNumber` | `RFF+VN`, `RFF+LI`; ohne Zeilenwert gilt die Nummer aus dem Kopf | `RFF+ON:<Nummer>:<Position>`, Pflicht; ohne Zeilenwert gilt die Nummer aus dem Kopf |
-| Zeile: `orderDate` | `DTM+4` nach `RFF+VN` | nicht übertragen |
-| Zeile: `netMultiplier` | `ALC+A++++SF`, `PCD+1` | ebenso |
-| Zeile: `allowances` | ALC mit PCD/MOA, `code` und `description` frei | ebenso, höchstens 98 |
-| Zeile: `schedule` (Teillieferungen) | `SCC+22`, je `QTY+11` + `DTM` (`2` oder `133`), höchstens 10 | ebenso |
+| `transportMode`, `deliveryTerms` | `TDT`, `TOD` | not transmitted |
+| `allowances` | ALC with PCD/MOA | at most 2 |
+| Line: `number`, `action`, `articleNumber` | `LIN`; article number or specification | `LIN`; number 1 to 6 digits, article number mandatory |
+| Line: `specification`, `texts` | `IMD+++SP:::`, `IMD+++ZU:::` (without `89`, like the fork) | same |
+| Line: `quantity`, `unit` | `QTY+12` | same |
+| Line: `deliveryDates` | up to 2 (`2`, `17`, `133`) | at most 3, also `63`/`64` |
+| Line: `deliveryDateUnknown` | `DTM+999` | `DTM+999` |
+| Line: `prices` | `PRI`, at most 2 | same |
+| Line: `orderNumber`, `orderLineNumber` | `RFF+VN`, `RFF+LI`; without a value on the line the number from the header applies | `RFF+ON:<number>:<line>`, mandatory; without a value on the line the number from the header applies |
+| Line: `orderDate` | `DTM+4` after `RFF+VN` | not transmitted |
+| Line: `netMultiplier` | `ALC+A++++SF`, `PCD+1` | same |
+| Line: `allowances` | ALC with PCD/MOA, `code` and `description` free | same, at most 98 |
+| Line: `schedule` (partial deliveries) | `SCC+22`, each `QTY+11` + `DTM` (`2` or `133`), at most 10 | same |
 
-Ein `AllowanceCharge` ohne `code` wird als `RAA` (Prozentsatz) bzw. `FI` (Betrag) geschrieben. Für andere Codes, etwa `DL` oder `ZZZ` mit `description`, den Code angeben.
+An `AllowanceCharge` without a `code` is written as `RAA` (percentage) or `FI` (amount). For other codes, such as `DL` or `ZZZ` with a `description`, give the code.
 
-Nicht abgebildet: die Beschreibung an einem Multiplikator (`ALC+A++++SF:::Text`) und die Pflichtangaben der Partner für ORDRSP 4.2 (werden bei der Abnahme mit dem ITEK-Validator nachgezogen).
+Not mapped: the description on a multiplier (`ALC+A++++SF:::Text`) and the mandatory fields of the parties for ORDRSP 4.2 (they follow with the acceptance test against the ITEK validator).
 
-## `DespatchAdvice`: welches Profil überträgt was
+## `DespatchAdvice`: which profile transmits what
 
-| Feld | ITEK 3.5 | ITEK 4.2 |
+| Field | ITEK 3.5 | ITEK 4.2 |
 |---|---|---|
-| `number`, `type` | `BGM+351+…` | ebenso |
+| `number`, `type` | `BGM+351+…` | same |
 | `date` | `DTM+137` | `DTM+137` |
-| `deliveryDates` | `Despatch` als `DTM+11`, dazu `17`, `63`, `64` | `Despatch` als `DTM+133`, dazu `17`, `63`, `64`; mindestens 1, höchstens 3 |
-| `supplier`, `buyer` | `NAD+SU`, `NAD+WS` | ebenso, beide Pflicht |
-| `shipTo`, `carrier` | `NAD+ST`, `NAD+CA` | ebenso |
-| `consignee` | nicht übertragen | `NAD+DP` |
-| `supplierRegistrationNumber`, `Party::$additionalId` | `RFF+XA`, `RFF+API` nach dem `NAD` | ebenso |
-| `deliveryTerms` | `TOD` | nicht übertragen |
-| `shipmentNumber`, `transportMode`, `transportMeans` | `TDT+13+…` | ebenso; Art und Mittel Pflicht |
-| `Package`: `quantity`, `type`, `returnable` | `PAC+<n>++<Art>[++:3]` | ebenso; die Art ist Pflicht |
-| `Package`: `measurements` | `MEA+AAE+…`, höchstens 5 | ebenso |
-| `Package`: `identifier` | `PCI+33E` + `GIN+BJ` (NVE) oder `PCI+12` + `GIN+ML` | ebenso |
-| Zeile: `number`, `articleNumber` | `LIN`; Artikelnummer oder Spezifizierung | `LIN`; number 1 bis 6 Ziffern, Artikelnummer Pflicht |
-| Zeile: `batchNumbers`, `serialNumbers` | `PIA+1+…:NB::89`, `…:SN::89`, fünf je Segment | `PIA` ohne `89` |
-| Zeile: `specification`, `texts` | `IMD+++SP:::`, `IMD+++ZU:::` | ebenso |
-| Zeile: `quantity`, `unit` | `QTY+12` | ebenso |
-| Zeile: `orderNumber`, `orderLineNumber` | `RFF+VN`, `RFF+LI` | `RFF+ON:<Nummer>:<Position>`, Pflicht |
-| Zeile: `orderDate` | nicht übertragen | `DTM+171` nach `RFF+ON` |
-| Zeile: `deliveryNoteNumber`, `deliveryNoteLineNumber` | `RFF+AAJ`, `RFF+FI` | `RFF+AAJ:<Nummer>:<Position>` |
-| Zeile: `deliveryNoteDate` | nicht übertragen | `DTM+171` nach `RFF+AAJ` |
-| Zeile: `deliveryDate` | `DTM+2` | nicht übertragen |
-| Zeile: `variance` | `QVR+<Menge>:21+<Grund>`, `DTM+58E` | `QVR+<Menge>:12+<Grund>`, `DTM+58E` |
+| `deliveryDates` | `Despatch` as `DTM+11`, plus `17`, `63`, `64` | `Despatch` as `DTM+133`, plus `17`, `63`, `64`; at least 1, at most 3 |
+| `supplier`, `buyer` | `NAD+SU`, `NAD+WS` | same, both mandatory |
+| `shipTo`, `carrier` | `NAD+ST`, `NAD+CA` | same |
+| `consignee` | not transmitted | `NAD+DP` |
+| `supplierRegistrationNumber`, `Party::$additionalId` | `RFF+XA`, `RFF+API` after the `NAD` | same |
+| `deliveryTerms` | `TOD` | not transmitted |
+| `shipmentNumber`, `transportMode`, `transportMeans` | `TDT+13+…` | same; mode and means mandatory |
+| `Package`: `quantity`, `type`, `returnable` | `PAC+<n>++<type>[++:3]` | same; the type is mandatory |
+| `Package`: `measurements` | `MEA+AAE+…`, at most 5 | same |
+| `Package`: `identifier` | `PCI+33E` + `GIN+BJ` (SSCC) or `PCI+12` + `GIN+ML` | same |
+| Line: `number`, `articleNumber` | `LIN`; article number or specification | `LIN`; number 1 to 6 digits, article number mandatory |
+| Line: `batchNumbers`, `serialNumbers` | `PIA+1+…:NB::89`, `…:SN::89`, five per segment | `PIA` without `89` |
+| Line: `specification`, `texts` | `IMD+++SP:::`, `IMD+++ZU:::` | same |
+| Line: `quantity`, `unit` | `QTY+12` | same |
+| Line: `orderNumber`, `orderLineNumber` | `RFF+VN`, `RFF+LI` | `RFF+ON:<number>:<line>`, mandatory |
+| Line: `orderDate` | not transmitted | `DTM+171` after `RFF+ON` |
+| Line: `deliveryNoteNumber`, `deliveryNoteLineNumber` | `RFF+AAJ`, `RFF+FI` | `RFF+AAJ:<number>:<line>` |
+| Line: `deliveryNoteDate` | not transmitted | `DTM+171` after `RFF+AAJ` |
+| Line: `deliveryDate` | `DTM+2` | not transmitted |
+| Line: `variance` | `QVR+<quantity>:21+<reason>`, `DTM+58E` | `QVR+<quantity>:12+<reason>`, `DTM+58E` |
 
-Nicht abgebildet: Fahrer, Kennzeichen und Frachtführer im `TDT` (ITEK 3.5), Lieferavisnummer des Spediteurs (`RFF+AAK`/`AAY`), Filialnummer an der Position (`RFF+AAS`), Seriennummern-Bereiche (`PIA` mit `SNe`/`SNl`), mehrere Bestellreferenzen oder mehrere Mengenabweichungen an einer Position, ein zweites Kennzeichen je Packstück.
+Not mapped: driver, licence plate and carrier in the `TDT` (ITEK 3.5), the carrier's despatch advice number (`RFF+AAK`/`AAY`), the branch number on the line (`RFF+AAS`), serial number ranges (`PIA` with `SNe`/`SNl`), several order references or several quantity variances on one line, a second identifier per package.
 
-## `Invoice`: welches Profil überträgt was
+## `Invoice`: which profile transmits what
 
-| Feld | ITEK 3.5 | ITEK 4.2 |
+| Field | ITEK 3.5 | ITEK 4.2 |
 |---|---|---|
-| `number`, `type`, `function` | `BGM+380::89+…+9` | `BGM+380+…+9`; Typ `Bonus` gibt es nur in 3.5 |
-| `date`, `deliveryDate` | `DTM+3`, `DTM+35` | ebenso; `deliveryDate` Pflicht |
-| `messageDate` | nicht übertragen | `DTM+137` |
+| `number`, `type`, `function` | `BGM+380::89+…+9` | `BGM+380+…+9`; the type `Bonus` exists only in 3.5 |
+| `date`, `deliveryDate` | `DTM+3`, `DTM+35` | same; `deliveryDate` mandatory |
+| `messageDate` | not transmitted | `DTM+137` |
 | `feeReductionNote`, `taxExemptionNote`, `legalText` | `FTX+OSI++HAE:89`, `…ROU:89`, `FTX+OSI` | `FTX+OSI++HAE`, `…ROU`, `FTX+OSI` |
 | `text` | `FTX+INV` | `FTX+INV` |
-| `referencedInvoiceNumber`, `referencedInvoiceDate` | `RFF+AFL`, `DTM+3` | ebenso |
-| `supplier`, `buyer`, `centralPayer`, `shipTo`, `invoicee`, `despatchFrom` | `NAD+SU`, `WS`, `AB`, `ST`, `IV`, `PW` | `NAD+SU`, `IV`, `WS`, `AB`, `ST`, `PW`; Lieferant (mit USt-ID oder Steuernummer) und Rechnungsempfänger Pflicht |
-| `Party::$vatId`, `Party::$taxNumber`, `supplierRegistrationNumber` | `RFF+VA`, `RFF+FC`, `RFF+XA` nach dem `NAD` | ebenso |
-| `currency` | `CUX` | `CUX`, Pflicht |
-| `valueDate` | `PAT+3`, `DTM+12` | ebenso |
-| `cashDiscounts` | `PAT+22++5[:::Tage]`, `DTM+343`, `PCD+12` | ebenso |
-| `netDays`, `netDueDate` | `PAT+ZZZ++5:::Tage`, `DTM+13` | ebenso |
-| Zeile: `number`, `notBonusEligible`, `articleNumber`, `gtin` | `LIN+…+5+…`; `PIA+1+…:EN` steht wie beim Fork am Ende der Position | `LIN`, `PIA` direkt danach; number 1 bis 6 Ziffern |
-| Zeile: `specification`, `texts` | `IMD+++SP:::`, `IMD+++ZU:::` | ebenso; `specification` Pflicht |
-| Zeile: `quantity`, `unit`, `deliveryDate` | `QTY+12`, `DTM+35` | ebenso; ohne Zeilendatum gilt das der Rechnung |
-| Zeile: `note` | `FTX+INV` | `FTX+INV` |
-| Zeile: `lineAmount` | nicht übertragen | `MOA+203`, Pflicht |
-| Zeile: `noCashDiscount` | nicht übertragen | `PAT+NSF` |
-| Zeile: `prices` | `PRI`, netto vor brutto, höchstens 2 | `PRI`, 1 bis 2 |
-| Zeile: `orderNumber`, `orderLineNumber`, `orderDate` | `RFF+VN`, `RFF+LI`, `DTM+4` | `RFF+ON:<Nummer>:<Position>`, `DTM+171` |
-| Zeile: `deliveryNoteNumber`, `deliveryNoteLineNumber`, `deliveryNoteDate` | `RFF+AAJ`, `RFF+FI`, `DTM+2` | `RFF+AAJ:<Nummer>:<Position>`, `DTM+171` |
-| Zeile: `taxRate`, `taxCategory`, `taxAmount` | nicht übertragen | `TAX+7+VAT+++:::…+S`, `MOA+124` |
-| Zeile: `allowances` | ALC mit PCD/MOA | ebenso, höchstens 30 |
-| Zeile: `netMultiplier`, `discountAmount` | `ALC+A++++SF` (über 1: `ALC+C`), `PCD+1`, `MOA+8` | `ALC+J++++SF`, `PCD+1`; `discountAmount` nicht übertragen |
-| `lineTotal`, `goodsValue`, `payableAmount` | `MOA+79`, `MOA+56`, `MOA+9` | ebenso; `payableAmount` Pflicht |
-| `taxableAmount` | `MOA+125`, Pflicht | `MOA+125`, Pflicht; zusätzlich je Steuersatz in der Steuerzeile (bei mehreren Sätzen dort je Satz angeben) |
-| `taxes` | `TAX+7+VAT+++:::…`, `MOA+150` | `TAX…+S`, `MOA+125`, `MOA+124`; mindestens eine, dazu `TAX` je Satz im Kopf |
-| `charges` | `ALC+C++++DL`, `MOA+8` | ebenso |
+| `referencedInvoiceNumber`, `referencedInvoiceDate` | `RFF+AFL`, `DTM+3` | same |
+| `supplier`, `buyer`, `centralPayer`, `shipTo`, `invoicee`, `despatchFrom` | `NAD+SU`, `WS`, `AB`, `ST`, `IV`, `PW` | `NAD+SU`, `IV`, `WS`, `AB`, `ST`, `PW`; supplier (with VAT id or tax number) and invoicee mandatory |
+| `Party::$vatId`, `Party::$taxNumber`, `supplierRegistrationNumber` | `RFF+VA`, `RFF+FC`, `RFF+XA` after the `NAD` | same |
+| `currency` | `CUX` | `CUX`, mandatory |
+| `valueDate` | `PAT+3`, `DTM+12` | same |
+| `cashDiscounts` | `PAT+22++5[:::days]`, `DTM+343`, `PCD+12` | same |
+| `netDays`, `netDueDate` | `PAT+ZZZ++5:::days`, `DTM+13` | same |
+| Line: `number`, `notBonusEligible`, `articleNumber`, `gtin` | `LIN+…+5+…`; `PIA+1+…:EN` sits at the end of the line, as in the fork | `LIN`, `PIA` right after it; number 1 to 6 digits |
+| Line: `specification`, `texts` | `IMD+++SP:::`, `IMD+++ZU:::` | same; `specification` mandatory |
+| Line: `quantity`, `unit`, `deliveryDate` | `QTY+12`, `DTM+35` | same; without a date on the line the invoice's applies |
+| Line: `note` | `FTX+INV` | `FTX+INV` |
+| Line: `lineAmount` | not transmitted | `MOA+203`, mandatory |
+| Line: `noCashDiscount` | not transmitted | `PAT+NSF` |
+| Line: `prices` | `PRI`, net before gross, at most 2 | `PRI`, 1 to 2 |
+| Line: `orderNumber`, `orderLineNumber`, `orderDate` | `RFF+VN`, `RFF+LI`, `DTM+4` | `RFF+ON:<number>:<line>`, `DTM+171` |
+| Line: `deliveryNoteNumber`, `deliveryNoteLineNumber`, `deliveryNoteDate` | `RFF+AAJ`, `RFF+FI`, `DTM+2` | `RFF+AAJ:<number>:<line>`, `DTM+171` |
+| Line: `taxRate`, `taxCategory`, `taxAmount` | not transmitted | `TAX+7+VAT+++:::…+S`, `MOA+124` |
+| Line: `allowances` | ALC with PCD/MOA | same, at most 30 |
+| Line: `netMultiplier`, `discountAmount` | `ALC+A++++SF` (above 1: `ALC+C`), `PCD+1`, `MOA+8` | `ALC+J++++SF`, `PCD+1`; `discountAmount` not transmitted |
+| `lineTotal`, `goodsValue`, `payableAmount` | `MOA+79`, `MOA+56`, `MOA+9` | same; `payableAmount` mandatory |
+| `taxableAmount` | `MOA+125`, mandatory | `MOA+125`, mandatory; additionally per tax rate in the tax line (with several rates, give it there per rate) |
+| `taxes` | `TAX+7+VAT+++:::…`, `MOA+150` | `TAX…+S`, `MOA+125`, `MOA+124`; at least one, plus a `TAX` per rate in the header |
+| `charges` | `ALC+C++++DL`, `MOA+8` | same |
 
-Nicht abgebildet: Forderungskonto (`RFF+AP`), Filialnummer, Baustelle und Lieferempfänger (`NAD+BP`, `WE`, `DP`), Ursprungsland (`ALI`), Zolltarifnummer (`GIN+SC`), Reverse-Charge-Hinweis an der Position (`FTX+TXD`), weitere Positionsreferenzen (`AAY`, `ACE`, `ACD`, `ADA`), die Basis eines Zu-/Abschlags (`MOA+25`), bonus- und skontofähiger Betrag (`MOA+12`, `109`).
+Not mapped: receivables account (`RFF+AP`), branch number, construction site and delivery recipient (`NAD+BP`, `WE`, `DP`), country of origin (`ALI`), customs tariff number (`GIN+SC`), the reverse charge note on the line (`FTX+TXD`), further line references (`AAY`, `ACE`, `ACD`, `ADA`), the basis of an allowance or charge (`MOA+25`), the amounts eligible for bonus and for cash discount (`MOA+12`, `109`).
 
-## Entwicklung
+## Development
 
 ```bash
 composer install
-composer test          # mit dem lokalen PHP
-composer test:memory   # der eine Test, der rund 420 MB braucht
-bin/test-matrix        # auf PHP 8.2 bis 8.6, braucht Docker
+composer test          # with the local PHP
+composer test:memory   # the one test that needs about 420 MB
+bin/test-matrix        # on PHP 8.2 to 8.6, needs Docker
 ```
 
-Ein Test schreibt den größten Verkaufsbericht (200 000 Verkaufsorte, 200 000 Positionen). Er braucht rund 420 MB, hebt dafür `memory_limit` auf 1 GB an und läuft deshalb nicht mit der Suite und nicht in `bin/test-matrix`, sondern nur mit `composer test:memory`.
+One test writes the largest sales report (200,000 sales locations, 200,000 lines). It needs about 420 MB, raises `memory_limit` to 1 GB for that and therefore runs neither with the suite nor in `bin/test-matrix`, only with `composer test:memory`.
 
-Die Guides gibt ITEK heraus ([itek.de](https://www.itek.de), EDITEC); sie liegen dem Repository nicht bei. Die Kommentare im Code verweisen auf sie unter `docs/specs/itek-3.5/` und `docs/specs/itek-4.2/`, dort legt man sie lokal ab. Echte Nachrichten von Handelspartnern gehören nach `docs/specs/beispiele/`. Der Ordner `docs/specs/` wird nicht eingecheckt: Die Guides gehören ITEK, die Nachrichten enthalten personenbezogene Daten. Für Tests werden sie anonymisiert nach `tests/fixtures/` übernommen.
+The guides are published by ITEK ([itek.de](https://www.itek.de), EDITEC), in German and in English; they are not part of this repository. The comments in the code refer to the German editions under `docs/specs/itek-3.5/` and `docs/specs/itek-4.2/`; that is where to put them locally. Real messages from trading partners belong in `docs/specs/beispiele/`. The folder `docs/specs/` is not checked in: the guides belong to ITEK, and the messages contain personal data. For tests they are anonymised and copied to `tests/fixtures/`.
 
-## Lizenz
+## License
 
-MIT, siehe [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).

@@ -64,7 +64,7 @@ final class SlsrptTranslatorTest extends TestCase
                         productGroup: 'WG-12', revenue: '1234.5', salesVolume: '7',
                         sales: [
                             new Sale('5', 'MTR',
-                                customer: new Party('4012400000055', names: ['Bad und Heizung'], street: 'Ring 5', city: 'Ulm', postcode: '89073', country: 'DE'),
+                                customer: new Party('4012400000055', names: ['Bad und Heizung'], street: 'Ring 5', city: 'Hof', postcode: '95028', country: 'DE'),
                                 deliveryNoteDate: self::day('2026-11-17'), invoiceDate: self::day('2026-11-18'),
                                 deliveryNoteNumber: 'LS1', invoiceNumber: 'R1'),
                             new Sale('2', quoteNumber: 'A1', supplierProcessNumber: 'V1'),
@@ -89,7 +89,7 @@ final class SlsrptTranslatorTest extends TestCase
             . "LOC+162+4012400000048::9:Filiale Nord'"
             . "LIN+1++900112:MF'PIA+1+GH-77:BP+4012400000031:EN'PIA+1+C1:NB+S1:SN+S2:SN+S3:SN+S4:SN'PIA+1+S5:SN'PIA+1+WG-12:CG'"
             . "MOA+38:1234,5'MOA+121:7'"
-            . "QTY+153:5:MTR'NAD+BY+4012400000055++Bad und Heizung+Ring 5+Ulm++89073+DE'"
+            . "QTY+153:5:MTR'NAD+BY+4012400000055++Bad und Heizung+Ring 5+Hof++95028+DE'"
             . "DTM+22:20261117:102'DTM+149:20261118:102'RFF+AAJ:LS1'RFF+AFL:R1'"
             . "QTY+153:2:PCE'RFF+AAG:A1'RFF+ACE:V1'"
             . "LIN+2++GH-78:BP'"
@@ -163,7 +163,7 @@ final class SlsrptTranslatorTest extends TestCase
             // a customer with a contact, a reference of 71 characters
             [2, $sales(new Sale('1', customer: new Party('K1', contact: new Contact('Frau Muster')), invoiceNumber: str_repeat('9', 71)))],
             // a unit of 9 characters, a customer with neither id nor name
-            [2, $sales(new Sale('1', 'KILOGRAMM', customer: new Party(city: 'Ulm')))],
+            [2, $sales(new Sale('1', 'KILOGRAMM', customer: new Party(city: 'Hof')))],
             // 1000 sales in a line
             [1, $sales(...array_fill(0, 1000, new Sale('1')))],
             // more lines than a location can carry, more locations than the report can carry
@@ -356,7 +356,7 @@ final class SlsrptTranslatorTest extends TestCase
     {
         $report = new SalesReport('VB1', self::day('2026-12-04'), 'Verkaeufe', supplier: new Party('1'), buyer: new Party('2'),
             locations: [new SalesLocation('F1'), new SalesLocation(lines: [
-                new SalesLine('7', sales: [new Sale('1'), new Sale('x', customer: new Party(city: 'Ulm'))]),
+                new SalesLine('7', sales: [new Sale('1'), new Sale('x', customer: new Party(city: 'Hof'))]),
             ])]);
         try {
             self::write($report);

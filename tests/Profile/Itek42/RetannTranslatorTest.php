@@ -35,7 +35,7 @@ final class RetannTranslatorTest extends TestCase
     {
         return new ReturnRequest('RA1', self::day('2026-12-01'),
             supplier: new Party('1'), buyer: new Party('2'),
-            pickupAddress: new Party(names: ['Baustelle Nord'], street: 'Weg 1', city: 'Ulm', postcode: '89073', country: 'DE'),
+            pickupAddress: new Party(names: ['Baustelle Nord'], street: 'Weg 1', city: 'Hof', postcode: '95028', country: 'DE'),
             lines: [new ReturnRequestLine('1', '2', articleNumber: '900112',
                 batchNumbers: ['C1'], serialNumbers: ['S1'], serialNumberRanges: [['S10', 'S19']],
                 specification: 'Ventil DN 15', productDate: Date::year(2024), productDateKind: ProductDateKind::ConstructionYear,
@@ -50,7 +50,7 @@ final class RetannTranslatorTest extends TestCase
         $out = (new Edifact())->write([$this->request()], Profile::itek42(), new Envelope('S', 'R', '1'));
         self::assertStringContainsString("UNH+1+RETANN:D:07B:UN:ITEK42'", $out);
         self::assertSame(
-            "BGM+70E+RA1+9'DTM+137:20261201:102'NAD+SU+1::9'NAD+WS+2::9'NAD+SF+++Baustelle Nord+Weg 1+Ulm++89073+DE'"
+            "BGM+70E+RA1+9'DTM+137:20261201:102'NAD+SU+1::9'NAD+WS+2::9'NAD+SF+++Baustelle Nord+Weg 1+Hof++95028+DE'"
             . "LIN+1++900112:MF'PIA+1+C1:NB+S1:SN+S10:SNe+S19:SNl'IMD+++SP:::Ventil DN 15'DTM+94:2024:602'FTX+AAI+++Karton offen'"
             . "QTY+61:2:PCE'CDI+3E+13I:::Transportschaden'RFF+AAJ:LS1:3'DTM+171:20261120:102'RFF+AFL:R1'DTM+171:20261121:102'UNS+S'",
             self::body($out),
@@ -216,7 +216,7 @@ final class RetannTranslatorTest extends TestCase
     public function testAPickupAddressWithoutIdAndNameIsOneProblem(): void
     {
         $request = $this->request();
-        $request->pickupAddress = new Party(street: 'Weg 1', city: 'Ulm');
+        $request->pickupAddress = new Party(street: 'Weg 1', city: 'Hof');
         self::assertSame(['party SF needs an id or a name'], self::problems($request));
     }
 

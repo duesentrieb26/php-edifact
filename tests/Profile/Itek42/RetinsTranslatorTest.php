@@ -38,7 +38,7 @@ final class RetinsTranslatorTest extends TestCase
         return new ReturnInstruction('RI1', self::day('2026-12-02'), text: 'Kopftext', legalText: 'Es gelten unsere AGB',
             supplier: new Party('1'), buyer: new Party('2'), pickupAddress: new Party('3'),
             carrier: new Party('4', additionalId: 'K77'),
-            returnAddress: new Party(names: ['Werk 2'], street: 'Ring 5', city: 'Ulm', postcode: '89073', country: 'DE'),
+            returnAddress: new Party(names: ['Werk 2'], street: 'Ring 5', city: 'Hof', postcode: '95028', country: 'DE'),
             lines: [
                 new ReturnInstructionLine('1', '2', articleNumber: '900112', serialNumbers: ['S1'], specification: 'Ventil DN 15',
                     requestNumber: 'RA1', requestLineNumber: '1', requestDate: self::day('2026-12-01'),
@@ -46,7 +46,7 @@ final class RetinsTranslatorTest extends TestCase
                         new ReturnAction(ReturnActionKind::PickupBySupplier, 'Abholung', pickupDate: self::day('2026-12-10'), text: 'Bitte bereitstellen'),
                         new ReturnAction(ReturnActionKind::ReturnByWholesaler, returnFrom: self::day('2026-12-08'), returnUntil: self::day('2026-12-12')),
                     ]),
-                new ReturnInstructionLine('2', '1', articleNumber: '957113',
+                new ReturnInstructionLine('2', '1', articleNumber: '900113',
                     requestNumber: 'RA1', requestLineNumber: '2', requestDate: self::day('2026-12-01'),
                     rejection: ReturnRejection::Excluded, rejectionReason: 'Sonderanfertigung', rejectionText: 'Keine Ruecknahme'),
             ],
@@ -60,10 +60,10 @@ final class RetinsTranslatorTest extends TestCase
         self::assertStringNotContainsString('UNS', $out);
         self::assertSame(
             "BGM+71E+RI1+9'DTM+137:20261202:102'FTX+ORI+++Kopftext'FTX+OSI+++Es gelten unsere AGB'"
-            . "NAD+SU+1::9'NAD+WS+2::9'NAD+SF+3::9'NAD+CA+4::9'RFF+API:K77'NAD+ST+++Werk 2+Ring 5+Ulm++89073+DE'"
+            . "NAD+SU+1::9'NAD+WS+2::9'NAD+SF+3::9'NAD+CA+4::9'RFF+API:K77'NAD+ST+++Werk 2+Ring 5+Hof++95028+DE'"
             . "LIN+1++900112:MF'PIA+1+S1:SN'IMD+++SP:::Ventil DN 15'QTY+61:2:PCE'RFF+70E:RA1:1'DTM+171:20261201:102'"
             . "CDI+3E+20I:::Abholung'DTM+200:20261210:102'FTX+AAI+++Bitte bereitstellen'CDI+3E+12E'DTM+64:20261208:102'DTM+63:20261212:102'"
-            . "LIN+2++957113:MF'QTY+61:1:PCE'RFF+70E:RA1:2'DTM+171:20261201:102'CDI+3E+22I:::Sonderanfertigung'FTX+NAI+++Keine Ruecknahme'",
+            . "LIN+2++900113:MF'QTY+61:1:PCE'RFF+70E:RA1:2'DTM+171:20261201:102'CDI+3E+22I:::Sonderanfertigung'FTX+NAI+++Keine Ruecknahme'",
             self::body($out),
         );
     }

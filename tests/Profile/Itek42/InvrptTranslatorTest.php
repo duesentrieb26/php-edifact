@@ -59,7 +59,7 @@ final class InvrptTranslatorTest extends TestCase
         return new InventoryReport('LB1', self::day('2026-12-04'), InventoryReportType::StockOnly,
             buyerProcessNumbers: ['V1', 'V2'],
             buyer: new Party('2'), supplier: new Party('1'),
-            consignee: new Party('3', names: ['Lager Ulm'], street: 'Ring 5', city: 'Ulm', postcode: '89073', country: 'DE'),
+            consignee: new Party('3', names: ['Lager Hof'], street: 'Ring 5', city: 'Hof', postcode: '95028', country: 'DE'),
             lines: [
                 new InventoryLine('1', InventoryArticleKind::Stock, articleNumber: '900112',
                     buyerArticleNumber: 'GH-77', storageLocation: 'L01', storageBin: 'P-4-2', gtin: '4012400000031',
@@ -86,7 +86,7 @@ final class InvrptTranslatorTest extends TestCase
         self::assertStringNotContainsString('UNS', $out);
         self::assertSame(
             "BGM+33E+LB1'DTM+137:20261204:102'RFF+ACE:V1'RFF+ACE:V2'"
-            . "NAD+WS+2::9'NAD+SU+1::9'NAD+DP+3::9++Lager Ulm+Ring 5+Ulm++89073+DE'"
+            . "NAD+WS+2::9'NAD+SU+1::9'NAD+DP+3::9++Lager Hof+Ring 5+Hof++95028+DE'"
             . "LIN+1+L+900112:MF'PIA+1+GH-77:BP+L01:XLO+P-4-2:XLP+4012400000031:EN'"
             . "QTY+145:12,5:MTR'QTY+97:5:PCE'"
             . "QTY+73:10:PCE'RFF+ON:B1:3'DTM+137:20261120:102'RFF+ON:B2'"

@@ -144,7 +144,7 @@ final class RemadvTranslatorTest extends TestCase
     public function testPartiesCarryOnlyIdAndContact(): void
     {
         $advice = $this->advice();
-        $advice->payee = new Party('1', names: ['Werk Ulm'], street: 'Ring 5', city: 'Ulm', postcode: '89073', country: 'DE',
+        $advice->payee = new Party('1', names: ['Werk Hof'], street: 'Ring 5', city: 'Hof', postcode: '95028', country: 'DE',
             contact: new Contact('Max Muster', phone: '0731 1'));
         $advice->payer = new Party();       // an empty party is "not set"
         self::assertStringContainsString("NAD+PE+1::9'CTA++:Max Muster'COM+0731 1:TE'NAD+BY+K77::ZZZ'", self::write($advice));
@@ -177,7 +177,7 @@ final class RemadvTranslatorTest extends TestCase
             // account without a holder; holder without an account and a bank id of 13 characters
             [3, $advice(payerBank: new BankAccount('DE02120300000000202051'), payeeBank: new BankAccount(holder: 'Muster', bankId: 'BYLADEM1001XX'))],
             // a party with name and city but no id
-            [1, $advice(payee: new Party(names: ['Werk'], city: 'Ulm'))],
+            [1, $advice(payee: new Party(names: ['Werk'], city: 'Hof'))],
             // document without number and without any amount
             [2, $advice(lines: [new RemittanceLine(RemittanceDocumentType::Invoice, '')])],
             // document number of 36 characters: reported, never cut
