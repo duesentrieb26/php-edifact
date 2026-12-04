@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact;
+namespace Duesentrieb26\PhpEdifact;
 
-use Duesentrieb26\Edifact\Exception\SyntaxException;
-use Duesentrieb26\Edifact\Exception\UnsupportedMessageException;
-use Duesentrieb26\Edifact\Exception\ValidationException;
-use Duesentrieb26\Edifact\Syntax\Charset;
-use Duesentrieb26\Edifact\Syntax\Delimiters;
-use Duesentrieb26\Edifact\Syntax\Segment;
-use Duesentrieb26\Edifact\Syntax\Tokenizer;
+use Duesentrieb26\PhpEdifact\Exception\SyntaxException;
+use Duesentrieb26\PhpEdifact\Exception\UnsupportedMessageException;
+use Duesentrieb26\PhpEdifact\Exception\ValidationException;
+use Duesentrieb26\PhpEdifact\Syntax\Charset;
+use Duesentrieb26\PhpEdifact\Syntax\Delimiters;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Syntax\Tokenizer;
 
 /** Entry point: writes documents as an EDIFACT interchange and reads one back into documents. */
 final class Edifact

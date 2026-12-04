@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Profile\Itek42;
+namespace Duesentrieb26\PhpEdifact\Tests\Profile\Itek42;
 
-use Duesentrieb26\Edifact\Document\AllowanceCharge;
-use Duesentrieb26\Edifact\Document\ArticleNumberType;
-use Duesentrieb26\Edifact\Document\Date;
-use Duesentrieb26\Edifact\Document\DeliveryDate;
-use Duesentrieb26\Edifact\Document\DeliveryDateKind;
-use Duesentrieb26\Edifact\Document\DeliveryMode;
-use Duesentrieb26\Edifact\Document\Order;
-use Duesentrieb26\Edifact\Document\OrderLine;
-use Duesentrieb26\Edifact\Document\OrderType;
-use Duesentrieb26\Edifact\Document\Party;
-use Duesentrieb26\Edifact\Document\Price;
-use Duesentrieb26\Edifact\Edifact;
-use Duesentrieb26\Edifact\Envelope;
-use Duesentrieb26\Edifact\Exception\ValidationException;
-use Duesentrieb26\Edifact\Profile;
+use Duesentrieb26\PhpEdifact\Document\AllowanceCharge;
+use Duesentrieb26\PhpEdifact\Document\ArticleNumberType;
+use Duesentrieb26\PhpEdifact\Document\Date;
+use Duesentrieb26\PhpEdifact\Document\DeliveryDate;
+use Duesentrieb26\PhpEdifact\Document\DeliveryDateKind;
+use Duesentrieb26\PhpEdifact\Document\DeliveryMode;
+use Duesentrieb26\PhpEdifact\Document\Order;
+use Duesentrieb26\PhpEdifact\Document\OrderLine;
+use Duesentrieb26\PhpEdifact\Document\OrderType;
+use Duesentrieb26\PhpEdifact\Document\Party;
+use Duesentrieb26\PhpEdifact\Document\Price;
+use Duesentrieb26\PhpEdifact\Edifact;
+use Duesentrieb26\PhpEdifact\Envelope;
+use Duesentrieb26\PhpEdifact\Exception\ValidationException;
+use Duesentrieb26\PhpEdifact\Profile;
 use PHPUnit\Framework\TestCase;
 
 final class OrdersTranslatorTest extends TestCase

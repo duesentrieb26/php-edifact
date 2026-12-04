@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact;
+namespace Duesentrieb26\PhpEdifact;
 
-use Duesentrieb26\Edifact\Exception\ValidationException;
+use Duesentrieb26\PhpEdifact\Exception\ValidationException;
 
 /** Collects everything a profile does not accept while writing, so the caller sees all of it at once. */
 final class Problems

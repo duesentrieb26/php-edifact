@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Profile\Itek42;
+namespace Duesentrieb26\PhpEdifact\Tests\Profile\Itek42;
 
-use Duesentrieb26\Edifact\Document\Date;
-use Duesentrieb26\Edifact\Document\Party;
-use Duesentrieb26\Edifact\Document\ReturnAction;
-use Duesentrieb26\Edifact\Document\ReturnActionKind;
-use Duesentrieb26\Edifact\Document\ReturnInstruction;
-use Duesentrieb26\Edifact\Document\ReturnInstructionLine;
-use Duesentrieb26\Edifact\Document\ReturnRejection;
-use Duesentrieb26\Edifact\Edifact;
-use Duesentrieb26\Edifact\Envelope;
-use Duesentrieb26\Edifact\Exception\ValidationException;
-use Duesentrieb26\Edifact\Message;
-use Duesentrieb26\Edifact\Profile;
+use Duesentrieb26\PhpEdifact\Document\Date;
+use Duesentrieb26\PhpEdifact\Document\Party;
+use Duesentrieb26\PhpEdifact\Document\ReturnAction;
+use Duesentrieb26\PhpEdifact\Document\ReturnActionKind;
+use Duesentrieb26\PhpEdifact\Document\ReturnInstruction;
+use Duesentrieb26\PhpEdifact\Document\ReturnInstructionLine;
+use Duesentrieb26\PhpEdifact\Document\ReturnRejection;
+use Duesentrieb26\PhpEdifact\Edifact;
+use Duesentrieb26\PhpEdifact\Envelope;
+use Duesentrieb26\PhpEdifact\Exception\ValidationException;
+use Duesentrieb26\PhpEdifact\Message;
+use Duesentrieb26\PhpEdifact\Profile;
 use PHPUnit\Framework\TestCase;
 
 final class RetinsTranslatorTest extends TestCase

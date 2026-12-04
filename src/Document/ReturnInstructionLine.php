@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** A line may carry a rejection, up to five actions, both (as the guide's example does) or neither. */
 final class ReturnInstructionLine

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests;
+namespace Duesentrieb26\PhpEdifact\Tests;
 
-use Duesentrieb26\Edifact\Exception\ValidationException;
-use Duesentrieb26\Edifact\Problems;
+use Duesentrieb26\PhpEdifact\Exception\ValidationException;
+use Duesentrieb26\PhpEdifact\Problems;
 use PHPUnit\Framework\TestCase;
 
 final class ProblemsTest extends TestCase

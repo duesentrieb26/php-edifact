@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact;
+namespace Duesentrieb26\PhpEdifact;
 
 /** The interchange header (UNB). */
 final readonly class Envelope

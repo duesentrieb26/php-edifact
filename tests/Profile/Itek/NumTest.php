@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Profile\Itek;
+namespace Duesentrieb26\PhpEdifact\Tests\Profile\Itek;
 
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\Exception\ValidationException;
-use Duesentrieb26\Edifact\Problems;
-use Duesentrieb26\Edifact\Profile\Itek\Num;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\Exception\ValidationException;
+use Duesentrieb26\PhpEdifact\Problems;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Num;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 

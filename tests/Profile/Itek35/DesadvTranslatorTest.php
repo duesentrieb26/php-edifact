@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Profile\Itek35;
+namespace Duesentrieb26\PhpEdifact\Tests\Profile\Itek35;
 
-use Duesentrieb26\Edifact\Document\ArticleNumberType;
-use Duesentrieb26\Edifact\Document\Date;
-use Duesentrieb26\Edifact\Document\DeliveryDate;
-use Duesentrieb26\Edifact\Document\DeliveryDateKind;
-use Duesentrieb26\Edifact\Document\DespatchAdvice;
-use Duesentrieb26\Edifact\Document\DespatchAdviceType;
-use Duesentrieb26\Edifact\Document\DespatchLine;
-use Duesentrieb26\Edifact\Document\Measurement;
-use Duesentrieb26\Edifact\Document\Package;
-use Duesentrieb26\Edifact\Document\PackageIdType;
-use Duesentrieb26\Edifact\Document\Party;
-use Duesentrieb26\Edifact\Document\QuantityVariance;
-use Duesentrieb26\Edifact\Document\VarianceReason;
-use Duesentrieb26\Edifact\Edifact;
-use Duesentrieb26\Edifact\Envelope;
-use Duesentrieb26\Edifact\Exception\ValidationException;
-use Duesentrieb26\Edifact\Profile;
+use Duesentrieb26\PhpEdifact\Document\ArticleNumberType;
+use Duesentrieb26\PhpEdifact\Document\Date;
+use Duesentrieb26\PhpEdifact\Document\DeliveryDate;
+use Duesentrieb26\PhpEdifact\Document\DeliveryDateKind;
+use Duesentrieb26\PhpEdifact\Document\DespatchAdvice;
+use Duesentrieb26\PhpEdifact\Document\DespatchAdviceType;
+use Duesentrieb26\PhpEdifact\Document\DespatchLine;
+use Duesentrieb26\PhpEdifact\Document\Measurement;
+use Duesentrieb26\PhpEdifact\Document\Package;
+use Duesentrieb26\PhpEdifact\Document\PackageIdType;
+use Duesentrieb26\PhpEdifact\Document\Party;
+use Duesentrieb26\PhpEdifact\Document\QuantityVariance;
+use Duesentrieb26\PhpEdifact\Document\VarianceReason;
+use Duesentrieb26\PhpEdifact\Edifact;
+use Duesentrieb26\PhpEdifact\Envelope;
+use Duesentrieb26\PhpEdifact\Exception\ValidationException;
+use Duesentrieb26\PhpEdifact\Profile;
 use PHPUnit\Framework\TestCase;
 
 final class DesadvTranslatorTest extends TestCase

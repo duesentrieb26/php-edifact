@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /**
  * A despatch advice / delivery note (DESADV), independent of the profile it is sent in.

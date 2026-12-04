@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** Instruction for returning goods (RETINS): the manufacturer's answer to a ReturnRequest. ITEK 4.2 only. */
 final class ReturnInstruction

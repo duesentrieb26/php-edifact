@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek;
 
-use Duesentrieb26\Edifact\Document\ArticleNumberType;
-use Duesentrieb26\Edifact\Document\DeliveryDate;
-use Duesentrieb26\Edifact\Document\DeliveryDateKind;
-use Duesentrieb26\Edifact\Document\DespatchAdvice;
-use Duesentrieb26\Edifact\Document\DespatchAdviceType;
-use Duesentrieb26\Edifact\Document\DespatchLine;
-use Duesentrieb26\Edifact\Document\Measurement;
-use Duesentrieb26\Edifact\Document\Package;
-use Duesentrieb26\Edifact\Document\PackageIdType;
-use Duesentrieb26\Edifact\Document\QuantityVariance;
-use Duesentrieb26\Edifact\Document\VarianceReason;
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\ArticleNumberType;
+use Duesentrieb26\PhpEdifact\Document\DeliveryDate;
+use Duesentrieb26\PhpEdifact\Document\DeliveryDateKind;
+use Duesentrieb26\PhpEdifact\Document\DespatchAdvice;
+use Duesentrieb26\PhpEdifact\Document\DespatchAdviceType;
+use Duesentrieb26\PhpEdifact\Document\DespatchLine;
+use Duesentrieb26\PhpEdifact\Document\Measurement;
+use Duesentrieb26\PhpEdifact\Document\Package;
+use Duesentrieb26\PhpEdifact\Document\PackageIdType;
+use Duesentrieb26\PhpEdifact\Document\QuantityVariance;
+use Duesentrieb26\PhpEdifact\Document\VarianceReason;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /**
  * Reads an ITEK DESADV body into a DespatchAdvice.

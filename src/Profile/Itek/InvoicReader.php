@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek;
 
-use Duesentrieb26\Edifact\Document\ArticleNumberType;
-use Duesentrieb26\Edifact\Document\CashDiscount;
-use Duesentrieb26\Edifact\Document\Invoice;
-use Duesentrieb26\Edifact\Document\InvoiceFunction;
-use Duesentrieb26\Edifact\Document\InvoiceLine;
-use Duesentrieb26\Edifact\Document\InvoiceType;
-use Duesentrieb26\Edifact\Document\Price;
-use Duesentrieb26\Edifact\Document\PriceType;
-use Duesentrieb26\Edifact\Document\TaxLine;
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\ArticleNumberType;
+use Duesentrieb26\PhpEdifact\Document\CashDiscount;
+use Duesentrieb26\PhpEdifact\Document\Invoice;
+use Duesentrieb26\PhpEdifact\Document\InvoiceFunction;
+use Duesentrieb26\PhpEdifact\Document\InvoiceLine;
+use Duesentrieb26\PhpEdifact\Document\InvoiceType;
+use Duesentrieb26\PhpEdifact\Document\Price;
+use Duesentrieb26\PhpEdifact\Document\PriceType;
+use Duesentrieb26\PhpEdifact\Document\TaxLine;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /**
  * Reads an ITEK INVOIC body into an Invoice.

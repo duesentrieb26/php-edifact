@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek;
 
-use Duesentrieb26\Edifact\Document\ArticleNumberType;
-use Duesentrieb26\Edifact\Document\DeliveryDate;
-use Duesentrieb26\Edifact\Document\DeliveryDateKind;
-use Duesentrieb26\Edifact\Document\DeliveryMode;
-use Duesentrieb26\Edifact\Document\LineAction;
-use Duesentrieb26\Edifact\Document\OrderResponse;
-use Duesentrieb26\Edifact\Document\OrderResponseLine;
-use Duesentrieb26\Edifact\Document\OrderResponseType;
-use Duesentrieb26\Edifact\Document\Price;
-use Duesentrieb26\Edifact\Document\PriceType;
-use Duesentrieb26\Edifact\Document\ScheduledDelivery;
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\ArticleNumberType;
+use Duesentrieb26\PhpEdifact\Document\DeliveryDate;
+use Duesentrieb26\PhpEdifact\Document\DeliveryDateKind;
+use Duesentrieb26\PhpEdifact\Document\DeliveryMode;
+use Duesentrieb26\PhpEdifact\Document\LineAction;
+use Duesentrieb26\PhpEdifact\Document\OrderResponse;
+use Duesentrieb26\PhpEdifact\Document\OrderResponseLine;
+use Duesentrieb26\PhpEdifact\Document\OrderResponseType;
+use Duesentrieb26\PhpEdifact\Document\Price;
+use Duesentrieb26\PhpEdifact\Document\PriceType;
+use Duesentrieb26\PhpEdifact\Document\ScheduledDelivery;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /**
  * Reads an ITEK ORDRSP body into an OrderResponse.

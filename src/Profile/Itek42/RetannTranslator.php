@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek42;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek42;
 
-use Duesentrieb26\Edifact\Document\Date;
-use Duesentrieb26\Edifact\Document\DatePrecision;
-use Duesentrieb26\Edifact\Document\ProductDateKind;
-use Duesentrieb26\Edifact\Document\ReturnRequest;
-use Duesentrieb26\Edifact\Document\ReturnRequestLine;
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\MessageTranslator;
-use Duesentrieb26\Edifact\Problems;
-use Duesentrieb26\Edifact\Profile\Itek\Num;
-use Duesentrieb26\Edifact\Profile\Itek\Segments;
-use Duesentrieb26\Edifact\Profile\Itek\Text;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\Date;
+use Duesentrieb26\PhpEdifact\Document\DatePrecision;
+use Duesentrieb26\PhpEdifact\Document\ProductDateKind;
+use Duesentrieb26\PhpEdifact\Document\ReturnRequest;
+use Duesentrieb26\PhpEdifact\Document\ReturnRequestLine;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\MessageTranslator;
+use Duesentrieb26\PhpEdifact\Problems;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Num;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Segments;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Text;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /**
  * RETANN (request to return goods, wholesaler to manufacturer) in ITEK/EDITEC 4.2 (UN/EDIFACT D.07B).

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek;
 
-use Duesentrieb26\Edifact\Document\Invoice;
-use Duesentrieb26\Edifact\Document\InvoiceLine;
-use Duesentrieb26\Edifact\Document\Party;
-use Duesentrieb26\Edifact\Problems;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\Invoice;
+use Duesentrieb26\PhpEdifact\Document\InvoiceLine;
+use Duesentrieb26\PhpEdifact\Document\Party;
+use Duesentrieb26\PhpEdifact\Problems;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /** INVOIC segments that are the same in ITEK 3.5 and 4.2. */
 final class InvoicSegments

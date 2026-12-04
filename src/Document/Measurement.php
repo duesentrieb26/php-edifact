@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** A measure of a package, e.g. gross weight: new Measurement('BW', '12.5', 'KGM'). */
 final readonly class Measurement

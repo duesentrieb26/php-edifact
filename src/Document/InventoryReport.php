@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** Inventory report (INVRPT): stock and movements per article, wholesaler to manufacturer or back. ITEK 4.2 only. */
 final class InventoryReport

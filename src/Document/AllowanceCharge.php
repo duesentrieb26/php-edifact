@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /**
  * An allowance (default) or charge, as a percentage, a money value, or both. Decimal strings, e.g. '10.00'.

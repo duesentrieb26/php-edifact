@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests;
+namespace Duesentrieb26\PhpEdifact\Tests;
 
-use Duesentrieb26\Edifact\Edifact;
-use Duesentrieb26\Edifact\Envelope;
-use Duesentrieb26\Edifact\Exception\SyntaxException;
-use Duesentrieb26\Edifact\Exception\UnsupportedMessageException;
-use Duesentrieb26\Edifact\Exception\ValidationException;
-use Duesentrieb26\Edifact\Profile;
-use Duesentrieb26\Edifact\Tests\Support\Note;
-use Duesentrieb26\Edifact\Tests\Support\NoteTranslator;
+use Duesentrieb26\PhpEdifact\Edifact;
+use Duesentrieb26\PhpEdifact\Envelope;
+use Duesentrieb26\PhpEdifact\Exception\SyntaxException;
+use Duesentrieb26\PhpEdifact\Exception\UnsupportedMessageException;
+use Duesentrieb26\PhpEdifact\Exception\ValidationException;
+use Duesentrieb26\PhpEdifact\Profile;
+use Duesentrieb26\PhpEdifact\Tests\Support\Note;
+use Duesentrieb26\PhpEdifact\Tests\Support\NoteTranslator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

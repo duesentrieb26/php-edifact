@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** How a package is identified. The values are the ITEK codes (GIN, DE 7405). */
 enum PackageIdType: string

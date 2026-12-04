@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Profile\Itek;
+namespace Duesentrieb26\PhpEdifact\Tests\Profile\Itek;
 
-use Duesentrieb26\Edifact\Profile\Itek\Text;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Text;
 use PHPUnit\Framework\TestCase;
 
 final class TextTest extends TestCase

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Support;
+namespace Duesentrieb26\PhpEdifact\Tests\Support;
 
 final class Note
 {

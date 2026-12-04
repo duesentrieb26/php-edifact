@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact;
+namespace Duesentrieb26\PhpEdifact;
 
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /** One message of a read interchange: either a document or the reason it could not be read. */
 final readonly class Message

@@ -1,5 +1,5 @@
 {
-    "name": "duesentrieb26/edifact",
+    "name": "duesentrieb26/php-edifact",
     "description": "Generate and parse UN/EDIFACT messages (ITEK/EDITEC profiles) from typed documents",
     "type": "library",
     "license": "MIT",
@@ -12,12 +12,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Duesentrieb26\\Edifact\\": "src/"
+            "Duesentrieb26\\PhpEdifact\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Duesentrieb26\\Edifact\\Tests\\": "tests/"
+            "Duesentrieb26\\PhpEdifact\\Tests\\": "tests/"
         }
     },
     "scripts": {

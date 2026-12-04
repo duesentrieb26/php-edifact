@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** A bank account of a remittance advice: account and holder, the bank's id, or both. */
 final class BankAccount

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** Request to return goods (RETANN), sent by the wholesaler to the manufacturer. ITEK 4.2 only. */
 final class ReturnRequest

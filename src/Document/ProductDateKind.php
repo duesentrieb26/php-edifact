@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** Which date of the product a return line carries. The values are the ITEK codes (DTM, DE 2005). */
 enum ProductDateKind: string

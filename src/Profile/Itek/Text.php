@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek;
 
 final class Text
 {

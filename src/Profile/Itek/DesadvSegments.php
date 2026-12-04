@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek;
 
-use Duesentrieb26\Edifact\Document\DespatchLine;
-use Duesentrieb26\Edifact\Document\Package;
-use Duesentrieb26\Edifact\Document\Party;
-use Duesentrieb26\Edifact\Document\QuantityVariance;
-use Duesentrieb26\Edifact\Problems;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\DespatchLine;
+use Duesentrieb26\PhpEdifact\Document\Package;
+use Duesentrieb26\PhpEdifact\Document\Party;
+use Duesentrieb26\PhpEdifact\Document\QuantityVariance;
+use Duesentrieb26\PhpEdifact\Problems;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /** DESADV segments that are the same in ITEK 3.5 and 4.2. */
 final class DesadvSegments

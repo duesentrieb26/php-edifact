@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Profile\Itek42;
+namespace Duesentrieb26\PhpEdifact\Tests\Profile\Itek42;
 
-use Duesentrieb26\Edifact\Document\ArticleNumberType;
-use Duesentrieb26\Edifact\Document\Contact;
-use Duesentrieb26\Edifact\Document\Date;
-use Duesentrieb26\Edifact\Document\Party;
-use Duesentrieb26\Edifact\Document\PartyIdType;
-use Duesentrieb26\Edifact\Document\Sale;
-use Duesentrieb26\Edifact\Document\SalesLine;
-use Duesentrieb26\Edifact\Document\SalesLocation;
-use Duesentrieb26\Edifact\Document\SalesReport;
-use Duesentrieb26\Edifact\Document\SalesReportFunction;
-use Duesentrieb26\Edifact\Document\SalesReportType;
-use Duesentrieb26\Edifact\Edifact;
-use Duesentrieb26\Edifact\Envelope;
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\Exception\UnsupportedMessageException;
-use Duesentrieb26\Edifact\Exception\ValidationException;
-use Duesentrieb26\Edifact\Message;
-use Duesentrieb26\Edifact\Profile;
+use Duesentrieb26\PhpEdifact\Document\ArticleNumberType;
+use Duesentrieb26\PhpEdifact\Document\Contact;
+use Duesentrieb26\PhpEdifact\Document\Date;
+use Duesentrieb26\PhpEdifact\Document\Party;
+use Duesentrieb26\PhpEdifact\Document\PartyIdType;
+use Duesentrieb26\PhpEdifact\Document\Sale;
+use Duesentrieb26\PhpEdifact\Document\SalesLine;
+use Duesentrieb26\PhpEdifact\Document\SalesLocation;
+use Duesentrieb26\PhpEdifact\Document\SalesReport;
+use Duesentrieb26\PhpEdifact\Document\SalesReportFunction;
+use Duesentrieb26\PhpEdifact\Document\SalesReportType;
+use Duesentrieb26\PhpEdifact\Edifact;
+use Duesentrieb26\PhpEdifact\Envelope;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\Exception\UnsupportedMessageException;
+use Duesentrieb26\PhpEdifact\Exception\ValidationException;
+use Duesentrieb26\PhpEdifact\Message;
+use Duesentrieb26\PhpEdifact\Profile;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 

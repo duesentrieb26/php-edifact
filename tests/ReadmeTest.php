@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests;
+namespace Duesentrieb26\PhpEdifact\Tests;
 
 use PHPUnit\Framework\TestCase;
 

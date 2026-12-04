@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek;
 
-use Duesentrieb26\Edifact\Document\AllowanceCharge;
-use Duesentrieb26\Edifact\Document\ArticleNumberType;
-use Duesentrieb26\Edifact\Document\Contact;
-use Duesentrieb26\Edifact\Document\Date;
-use Duesentrieb26\Edifact\Document\DatePrecision;
-use Duesentrieb26\Edifact\Document\Party;
-use Duesentrieb26\Edifact\Document\PartyIdType;
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\Problems;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\AllowanceCharge;
+use Duesentrieb26\PhpEdifact\Document\ArticleNumberType;
+use Duesentrieb26\PhpEdifact\Document\Contact;
+use Duesentrieb26\PhpEdifact\Document\Date;
+use Duesentrieb26\PhpEdifact\Document\DatePrecision;
+use Duesentrieb26\PhpEdifact\Document\Party;
+use Duesentrieb26\PhpEdifact\Document\PartyIdType;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\Problems;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /** Segments that look the same in every ITEK message and version. */
 final class Segments

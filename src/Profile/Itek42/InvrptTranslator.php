@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek42;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek42;
 
-use Duesentrieb26\Edifact\Document\InventoryArticleKind;
-use Duesentrieb26\Edifact\Document\InventoryDirection;
-use Duesentrieb26\Edifact\Document\InventoryLine;
-use Duesentrieb26\Edifact\Document\InventoryLocation;
-use Duesentrieb26\Edifact\Document\InventoryOrder;
-use Duesentrieb26\Edifact\Document\InventoryQuantity;
-use Duesentrieb26\Edifact\Document\InventoryQuantityKind;
-use Duesentrieb26\Edifact\Document\InventoryReferenceType;
-use Duesentrieb26\Edifact\Document\InventoryReport;
-use Duesentrieb26\Edifact\Document\InventoryReportType;
-use Duesentrieb26\Edifact\Document\PartyIdType;
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\MessageTranslator;
-use Duesentrieb26\Edifact\Problems;
-use Duesentrieb26\Edifact\Profile\Itek\Num;
-use Duesentrieb26\Edifact\Profile\Itek\Segments;
-use Duesentrieb26\Edifact\Profile\Itek\Text;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\InventoryArticleKind;
+use Duesentrieb26\PhpEdifact\Document\InventoryDirection;
+use Duesentrieb26\PhpEdifact\Document\InventoryLine;
+use Duesentrieb26\PhpEdifact\Document\InventoryLocation;
+use Duesentrieb26\PhpEdifact\Document\InventoryOrder;
+use Duesentrieb26\PhpEdifact\Document\InventoryQuantity;
+use Duesentrieb26\PhpEdifact\Document\InventoryQuantityKind;
+use Duesentrieb26\PhpEdifact\Document\InventoryReferenceType;
+use Duesentrieb26\PhpEdifact\Document\InventoryReport;
+use Duesentrieb26\PhpEdifact\Document\InventoryReportType;
+use Duesentrieb26\PhpEdifact\Document\PartyIdType;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\MessageTranslator;
+use Duesentrieb26\PhpEdifact\Problems;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Num;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Segments;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Text;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /**
  * INVRPT (inventory report, wholesaler to manufacturer; with type 35E manufacturer to wholesaler) in

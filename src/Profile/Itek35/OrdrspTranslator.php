@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek35;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek35;
 
-use Duesentrieb26\Edifact\Document\DeliveryDate;
-use Duesentrieb26\Edifact\Document\DeliveryDateKind;
-use Duesentrieb26\Edifact\Document\OrderResponse;
-use Duesentrieb26\Edifact\Document\OrderResponseLine;
-use Duesentrieb26\Edifact\Document\Price;
-use Duesentrieb26\Edifact\Document\PriceType;
-use Duesentrieb26\Edifact\MessageTranslator;
-use Duesentrieb26\Edifact\Problems;
-use Duesentrieb26\Edifact\Profile\Itek\Num;
-use Duesentrieb26\Edifact\Profile\Itek\OrdrspReader;
-use Duesentrieb26\Edifact\Profile\Itek\Segments;
-use Duesentrieb26\Edifact\Profile\Itek\Text;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\DeliveryDate;
+use Duesentrieb26\PhpEdifact\Document\DeliveryDateKind;
+use Duesentrieb26\PhpEdifact\Document\OrderResponse;
+use Duesentrieb26\PhpEdifact\Document\OrderResponseLine;
+use Duesentrieb26\PhpEdifact\Document\Price;
+use Duesentrieb26\PhpEdifact\Document\PriceType;
+use Duesentrieb26\PhpEdifact\MessageTranslator;
+use Duesentrieb26\PhpEdifact\Problems;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Num;
+use Duesentrieb26\PhpEdifact\Profile\Itek\OrdrspReader;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Segments;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Text;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /**
  * ORDRSP in ITEK/EDITEC 3.5 (UN/EDIFACT D.96B).

@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek42;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek42;
 
-use Duesentrieb26\Edifact\Document\AdjustmentReferenceType;
-use Duesentrieb26\Edifact\Document\BankAccount;
-use Duesentrieb26\Edifact\Document\Date;
-use Duesentrieb26\Edifact\Document\DatePrecision;
-use Duesentrieb26\Edifact\Document\InvoiceFunction;
-use Duesentrieb26\Edifact\Document\Party;
-use Duesentrieb26\Edifact\Document\PaymentMeans;
-use Duesentrieb26\Edifact\Document\RemittanceAdvice;
-use Duesentrieb26\Edifact\Document\RemittanceDocumentType;
-use Duesentrieb26\Edifact\Document\RemittanceLine;
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\MessageTranslator;
-use Duesentrieb26\Edifact\Problems;
-use Duesentrieb26\Edifact\Profile\Itek\Num;
-use Duesentrieb26\Edifact\Profile\Itek\Segments;
-use Duesentrieb26\Edifact\Profile\Itek\Text;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\AdjustmentReferenceType;
+use Duesentrieb26\PhpEdifact\Document\BankAccount;
+use Duesentrieb26\PhpEdifact\Document\Date;
+use Duesentrieb26\PhpEdifact\Document\DatePrecision;
+use Duesentrieb26\PhpEdifact\Document\InvoiceFunction;
+use Duesentrieb26\PhpEdifact\Document\Party;
+use Duesentrieb26\PhpEdifact\Document\PaymentMeans;
+use Duesentrieb26\PhpEdifact\Document\RemittanceAdvice;
+use Duesentrieb26\PhpEdifact\Document\RemittanceDocumentType;
+use Duesentrieb26\PhpEdifact\Document\RemittanceLine;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\MessageTranslator;
+use Duesentrieb26\PhpEdifact\Problems;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Num;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Segments;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Text;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /**
  * REMADV (remittance advice, wholesaler or central payer to supplier) in ITEK/EDITEC 4.2 (UN/EDIFACT D.96B).

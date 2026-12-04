@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /**
  * One level of the packaging hierarchy of a despatch advice: a pallet, a carton, or simply "the shipment".

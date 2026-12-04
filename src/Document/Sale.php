@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** One sale of a line: a quantity, and who bought it with which papers. At most two of the four numbers. */
 final class Sale

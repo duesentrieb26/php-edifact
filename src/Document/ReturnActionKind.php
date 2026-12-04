@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** What is to happen with the goods of a return. The values are the ITEK codes (CDI, DE 7007). */
 enum ReturnActionKind: string

@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek42;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek42;
 
-use Duesentrieb26\Edifact\Document\ArticleNumberType;
-use Duesentrieb26\Edifact\Document\PartyIdType;
-use Duesentrieb26\Edifact\Document\Sale;
-use Duesentrieb26\Edifact\Document\SalesLine;
-use Duesentrieb26\Edifact\Document\SalesLocation;
-use Duesentrieb26\Edifact\Document\SalesReport;
-use Duesentrieb26\Edifact\Document\SalesReportFunction;
-use Duesentrieb26\Edifact\Document\SalesReportType;
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\MessageTranslator;
-use Duesentrieb26\Edifact\Problems;
-use Duesentrieb26\Edifact\Profile\Itek\Num;
-use Duesentrieb26\Edifact\Profile\Itek\Segments;
-use Duesentrieb26\Edifact\Profile\Itek\Text;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\ArticleNumberType;
+use Duesentrieb26\PhpEdifact\Document\PartyIdType;
+use Duesentrieb26\PhpEdifact\Document\Sale;
+use Duesentrieb26\PhpEdifact\Document\SalesLine;
+use Duesentrieb26\PhpEdifact\Document\SalesLocation;
+use Duesentrieb26\PhpEdifact\Document\SalesReport;
+use Duesentrieb26\PhpEdifact\Document\SalesReportFunction;
+use Duesentrieb26\PhpEdifact\Document\SalesReportType;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\MessageTranslator;
+use Duesentrieb26\PhpEdifact\Problems;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Num;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Segments;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Text;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /**
  * SLSRPT (sales report, wholesaler to manufacturer) in ITEK/EDITEC 4.2 (UN/EDIFACT D.07B).

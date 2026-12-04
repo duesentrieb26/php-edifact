@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** A date as EDIFACT messages carry it: a day, a day with time, a calendar week (e.g. a delivery week) or a year. */
 final readonly class Date

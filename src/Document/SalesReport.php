@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** Sales report (SLSRPT): what a wholesaler sold, per sales location and article, for the manufacturer. ITEK 4.2 only. */
 final class SalesReport

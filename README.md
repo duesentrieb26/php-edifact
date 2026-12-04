@@ -1,4 +1,4 @@
-# duesentrieb26/edifact
+# duesentrieb26/php-edifact
 
 **English** · [Deutsch](README.de.md)
 
@@ -23,8 +23,8 @@ Requirements: PHP 8.2 to 8.6 with `ext-mbstring`. No other dependencies.
 ## Writing an order
 
 ```php
-use Duesentrieb26\Edifact\Document\{Date, Order, OrderLine, OrderType, Party};
-use Duesentrieb26\Edifact\{Edifact, Envelope, Profile};
+use Duesentrieb26\PhpEdifact\Document\{Date, Order, OrderLine, OrderType, Party};
+use Duesentrieb26\PhpEdifact\{Edifact, Envelope, Profile};
 
 $order = new Order(
     number: '4711',
@@ -57,7 +57,7 @@ $bytes = $edifact->write(
 ## Writing an order response
 
 ```php
-use Duesentrieb26\Edifact\Document\{DeliveryDate, OrderResponse, OrderResponseLine};
+use Duesentrieb26\PhpEdifact\Document\{DeliveryDate, OrderResponse, OrderResponseLine};
 
 $response = new OrderResponse(
     number: '700202',                                  // your own order number
@@ -83,7 +83,7 @@ ORDRSP in ITEK 3.5 is in production today through a fork of `edifact-generator`.
 ## Writing a despatch advice
 
 ```php
-use Duesentrieb26\Edifact\Document\{DeliveryDateKind, DespatchAdvice, DespatchLine, Measurement, Package};
+use Duesentrieb26\PhpEdifact\Document\{DeliveryDateKind, DespatchAdvice, DespatchLine, Measurement, Package};
 
 $advice = new DespatchAdvice(
     number: 'LS123456789',
@@ -115,7 +115,7 @@ DESADV in ITEK 3.5 is in production today through the fork. For lines in package
 ## Writing an invoice
 
 ```php
-use Duesentrieb26\Edifact\Document\{CashDiscount, Invoice, InvoiceLine, Price, PriceType, TaxLine};
+use Duesentrieb26\PhpEdifact\Document\{CashDiscount, Invoice, InvoiceLine, Price, PriceType, TaxLine};
 
 $invoice = new Invoice(
     number: '700101',
@@ -152,7 +152,7 @@ INVOIC in ITEK 3.5 is in production today through the fork. The library writes t
 ## Writing a return request
 
 ```php
-use Duesentrieb26\Edifact\Document\{ProductDateKind, ReturnRequest, ReturnRequestLine};
+use Duesentrieb26\PhpEdifact\Document\{ProductDateKind, ReturnRequest, ReturnRequestLine};
 
 $request = new ReturnRequest(
     number: 'RA-2026-0815',
@@ -184,7 +184,7 @@ RETANN exists only in ITEK 4.2 (EDIFACT D.07B). With it the wholesaler asks the 
 ## Writing a return instruction
 
 ```php
-use Duesentrieb26\Edifact\Document\{ReturnAction, ReturnActionKind, ReturnInstruction, ReturnInstructionLine, ReturnRejection};
+use Duesentrieb26\PhpEdifact\Document\{ReturnAction, ReturnActionKind, ReturnInstruction, ReturnInstructionLine, ReturnRejection};
 
 $instruction = new ReturnInstruction(
     number: 'RI-2026-0042',
@@ -221,7 +221,7 @@ RETINS exists only in ITEK 4.2 (EDIFACT D.07B). With it the manufacturer answers
 ## Writing a remittance advice
 
 ```php
-use Duesentrieb26\Edifact\Document\{AdjustmentReferenceType, BankAccount, PaymentMeans, RemittanceAdvice, RemittanceDocumentType, RemittanceLine};
+use Duesentrieb26\PhpEdifact\Document\{AdjustmentReferenceType, BankAccount, PaymentMeans, RemittanceAdvice, RemittanceDocumentType, RemittanceLine};
 
 $advice = new RemittanceAdvice(
     number: 'ZA-2026-0311',
@@ -267,7 +267,7 @@ REMADV exists only in ITEK 4.2 (EDIFACT D.96B). With it the wholesaler or the ce
 ## Writing an inventory report
 
 ```php
-use Duesentrieb26\Edifact\Document\{InventoryArticleKind, InventoryLine, InventoryOrder, InventoryQuantity, InventoryQuantityKind, InventoryReport};
+use Duesentrieb26\PhpEdifact\Document\{InventoryArticleKind, InventoryLine, InventoryOrder, InventoryQuantity, InventoryQuantityKind, InventoryReport};
 
 $day = static fn (string $date): Date => Date::day(new DateTimeImmutable($date));
 
@@ -317,7 +317,7 @@ INVRPT exists only in ITEK 4.2 (EDIFACT D.96B). With it the wholesaler reports s
 ## Writing a sales report
 
 ```php
-use Duesentrieb26\Edifact\Document\{Sale, SalesLine, SalesLocation, SalesReport};
+use Duesentrieb26\PhpEdifact\Document\{Sale, SalesLine, SalesLocation, SalesReport};
 
 $report = new SalesReport(
     number: 'VB-2026-11',
@@ -588,7 +588,7 @@ Not mapped: receivables account (`RFF+AP`), branch number, construction site and
 
 The library follows [Semantic Versioning](https://semver.org). A release is a git tag such as `1.0.0`; [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
-- The public API is the classes directly in `Duesentrieb26\Edifact` (`Edifact`, `Envelope`, `Interchange`, `Message`, `MessageTranslator`, `Problems`, `Profile`), everything under `Document\` and `Exception\`, and `Syntax\Segment`. An incompatible change to it is a major release.
+- The public API is the classes directly in `Duesentrieb26\PhpEdifact` (`Edifact`, `Envelope`, `Interchange`, `Message`, `MessageTranslator`, `Problems`, `Profile`), everything under `Document\` and `Exception\`, and `Syntax\Segment`. An incompatible change to it is a major release.
 - Everything under `Profile\Itek\`, `Profile\Itek35\` and `Profile\Itek42\` and the rest of `Syntax\` is internal and may change in any release.
 - What a profile writes and what it rejects follows its guide. A correction of that, also a stricter check, is a minor release and stands under "Changed" in the changelog. So are new message types, fields and profiles.
 - The wording of problems and of error messages is not part of the API.

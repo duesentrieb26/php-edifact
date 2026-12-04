@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Support;
+namespace Duesentrieb26\PhpEdifact\Tests\Support;
 
-use Duesentrieb26\Edifact\MessageTranslator;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\MessageTranslator;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /** Minimal translator for a made-up message type, to test the core without ITEK knowledge. */
 final class NoteTranslator implements MessageTranslator

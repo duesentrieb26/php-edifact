@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek42;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek42;
 
-use Duesentrieb26\Edifact\Document\ReturnAction;
-use Duesentrieb26\Edifact\Document\ReturnActionKind;
-use Duesentrieb26\Edifact\Document\ReturnInstruction;
-use Duesentrieb26\Edifact\Document\ReturnInstructionLine;
-use Duesentrieb26\Edifact\Document\ReturnRejection;
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\MessageTranslator;
-use Duesentrieb26\Edifact\Problems;
-use Duesentrieb26\Edifact\Profile\Itek\Num;
-use Duesentrieb26\Edifact\Profile\Itek\Segments;
-use Duesentrieb26\Edifact\Profile\Itek\Text;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\ReturnAction;
+use Duesentrieb26\PhpEdifact\Document\ReturnActionKind;
+use Duesentrieb26\PhpEdifact\Document\ReturnInstruction;
+use Duesentrieb26\PhpEdifact\Document\ReturnInstructionLine;
+use Duesentrieb26\PhpEdifact\Document\ReturnRejection;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\MessageTranslator;
+use Duesentrieb26\PhpEdifact\Problems;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Num;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Segments;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Text;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /**
  * RETINS (instruction for returning goods, manufacturer to wholesaler) in ITEK/EDITEC 4.2 (UN/EDIFACT D.07B).

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** A place the wholesaler sold at, with what was sold there. The id is mandatory when writing. */
 final class SalesLocation

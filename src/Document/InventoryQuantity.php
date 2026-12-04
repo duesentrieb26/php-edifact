@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** One quantity of an inventory line. Which of the details it carries depends on its kind. */
 final class InventoryQuantity

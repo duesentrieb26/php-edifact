@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Profile\Itek35;
+namespace Duesentrieb26\PhpEdifact\Tests\Profile\Itek35;
 
-use Duesentrieb26\Edifact\Document\AllowanceCharge;
-use Duesentrieb26\Edifact\Document\ArticleNumberType;
-use Duesentrieb26\Edifact\Document\Contact;
-use Duesentrieb26\Edifact\Document\Date;
-use Duesentrieb26\Edifact\Document\DeliveryDate;
-use Duesentrieb26\Edifact\Document\DeliveryMode;
-use Duesentrieb26\Edifact\Document\Order;
-use Duesentrieb26\Edifact\Document\OrderLine;
-use Duesentrieb26\Edifact\Document\OrderType;
-use Duesentrieb26\Edifact\Document\Party;
-use Duesentrieb26\Edifact\Document\Price;
-use Duesentrieb26\Edifact\Document\PriceType;
-use Duesentrieb26\Edifact\Edifact;
-use Duesentrieb26\Edifact\Envelope;
-use Duesentrieb26\Edifact\Exception\ValidationException;
-use Duesentrieb26\Edifact\Profile;
-use Duesentrieb26\Edifact\Syntax\Charset;
+use Duesentrieb26\PhpEdifact\Document\AllowanceCharge;
+use Duesentrieb26\PhpEdifact\Document\ArticleNumberType;
+use Duesentrieb26\PhpEdifact\Document\Contact;
+use Duesentrieb26\PhpEdifact\Document\Date;
+use Duesentrieb26\PhpEdifact\Document\DeliveryDate;
+use Duesentrieb26\PhpEdifact\Document\DeliveryMode;
+use Duesentrieb26\PhpEdifact\Document\Order;
+use Duesentrieb26\PhpEdifact\Document\OrderLine;
+use Duesentrieb26\PhpEdifact\Document\OrderType;
+use Duesentrieb26\PhpEdifact\Document\Party;
+use Duesentrieb26\PhpEdifact\Document\Price;
+use Duesentrieb26\PhpEdifact\Document\PriceType;
+use Duesentrieb26\PhpEdifact\Edifact;
+use Duesentrieb26\PhpEdifact\Envelope;
+use Duesentrieb26\PhpEdifact\Exception\ValidationException;
+use Duesentrieb26\PhpEdifact\Profile;
+use Duesentrieb26\PhpEdifact\Syntax\Charset;
 use PHPUnit\Framework\TestCase;
 
 final class OrdersTranslatorTest extends TestCase
@@ -208,7 +208,7 @@ final class OrdersTranslatorTest extends TestCase
     public function testWritesEveryHeaderAndLineFieldInGuideOrder(): void
     {
         $order = new Order('4711', OrderType::CallOff, Date::day(new \DateTimeImmutable('2026-12-01')),
-            deliveryDates: [new DeliveryDate(Date::week(2026, 51), \Duesentrieb26\Edifact\Document\DeliveryDateKind::Fixed)],
+            deliveryDates: [new DeliveryDate(Date::week(2026, 51), \Duesentrieb26\PhpEdifact\Document\DeliveryDateKind::Fixed)],
             deliveryMode: DeliveryMode::Complete, text: 'Kopftext', carrierNote: 'Avis',
             supplierProcessNumber: 'V1', projectNumber: 'O1', projectName: 'Objekt mit einem Namen, der länger als dreißig ist',
             branchNumber: '020', callOffOrderNumber: 'AB1', collectiveOrderNumber: 'S1',
@@ -244,13 +244,13 @@ final class OrdersTranslatorTest extends TestCase
 
         self::assertStringContainsString('XX', $read("LIN+1++K-100:XX'QTY+12:1:PCE'")->error->getMessage());
         // BP is a code of the sales report: it is read here too, though ORDERS does not write it
-        self::assertSame(\Duesentrieb26\Edifact\Document\ArticleNumberType::Buyer, $read("LIN+1++K-100:BP'QTY+12:1:PCE'")->document->lines[0]->articleNumberType);
+        self::assertSame(\Duesentrieb26\PhpEdifact\Document\ArticleNumberType::Buyer, $read("LIN+1++K-100:BP'QTY+12:1:PCE'")->document->lines[0]->articleNumberType);
         self::assertStringContainsString('1.234,56', $read("LIN+1++X:MF'QTY+12:1.234,56:PCE'")->error->getMessage());
         self::assertStringContainsString('quantity', $read("LIN+1++X:MF'")->error->getMessage());
 
         $ok = $read("NAD+WS+4711::91'LIN+1++X:MF'QTY+12:1:PCE'PRI+AAA:10.00'");
         self::assertNull($ok->error);
-        self::assertSame(\Duesentrieb26\Edifact\Document\PartyIdType::Bilateral, $ok->document->buyer->idType);
+        self::assertSame(\Duesentrieb26\PhpEdifact\Document\PartyIdType::Bilateral, $ok->document->buyer->idType);
         self::assertNull($ok->document->lines[0]->price);      // unknown price qualifier: skipped, not read as gross
     }
 

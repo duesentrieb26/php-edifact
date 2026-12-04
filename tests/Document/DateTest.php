@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Document;
+namespace Duesentrieb26\PhpEdifact\Tests\Document;
 
-use Duesentrieb26\Edifact\Document\Date;
-use Duesentrieb26\Edifact\Document\DatePrecision;
+use Duesentrieb26\PhpEdifact\Document\Date;
+use Duesentrieb26\PhpEdifact\Document\DatePrecision;
 use PHPUnit\Framework\TestCase;
 
 final class DateTest extends TestCase

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** What kind of document a remittance advice pays. The values are the ITEK codes (DOC, DE 1001). */
 enum RemittanceDocumentType: string

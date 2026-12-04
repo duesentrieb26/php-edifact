@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** One paid document of a remittance advice. At least one of the four amounts is needed. */
 final class RemittanceLine

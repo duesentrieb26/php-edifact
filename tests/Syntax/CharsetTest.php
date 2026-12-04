@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Syntax;
+namespace Duesentrieb26\PhpEdifact\Tests\Syntax;
 
-use Duesentrieb26\Edifact\Syntax\Charset;
+use Duesentrieb26\PhpEdifact\Syntax\Charset;
 use PHPUnit\Framework\TestCase;
 
 final class CharsetTest extends TestCase

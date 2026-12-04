@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact;
+namespace Duesentrieb26\PhpEdifact;
 
 /** An industry subset (e.g. ITEK 4.2): its application code in UNH and the translators it offers. */
 final class Profile

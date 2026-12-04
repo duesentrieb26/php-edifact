@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Syntax;
+namespace Duesentrieb26\PhpEdifact\Syntax;
 
-use Duesentrieb26\Edifact\Exception\SyntaxException;
+use Duesentrieb26\PhpEdifact\Exception\SyntaxException;
 
 final readonly class Delimiters
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** Why the delivered quantity differs from the ordered one. The values are the ITEK codes (QVR, DE 4221). */
 enum VarianceReason: string

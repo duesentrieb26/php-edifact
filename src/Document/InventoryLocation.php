@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** A warehouse a transfer comes from or goes to. Id and name are both needed. */
 final class InventoryLocation

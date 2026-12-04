@@ -2,29 +2,29 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Profile\Itek42;
+namespace Duesentrieb26\PhpEdifact\Tests\Profile\Itek42;
 
-use Duesentrieb26\Edifact\Document\ArticleNumberType;
-use Duesentrieb26\Edifact\Document\Date;
-use Duesentrieb26\Edifact\Document\InventoryArticleKind;
-use Duesentrieb26\Edifact\Document\InventoryDirection;
-use Duesentrieb26\Edifact\Document\InventoryLine;
-use Duesentrieb26\Edifact\Document\InventoryLocation;
-use Duesentrieb26\Edifact\Document\InventoryOrder;
-use Duesentrieb26\Edifact\Document\InventoryQuantity;
-use Duesentrieb26\Edifact\Document\InventoryQuantityKind;
-use Duesentrieb26\Edifact\Document\InventoryReferenceType;
-use Duesentrieb26\Edifact\Document\InventoryReport;
-use Duesentrieb26\Edifact\Document\InventoryReportType;
-use Duesentrieb26\Edifact\Document\Party;
-use Duesentrieb26\Edifact\Document\PartyIdType;
-use Duesentrieb26\Edifact\Edifact;
-use Duesentrieb26\Edifact\Envelope;
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\Exception\UnsupportedMessageException;
-use Duesentrieb26\Edifact\Exception\ValidationException;
-use Duesentrieb26\Edifact\Message;
-use Duesentrieb26\Edifact\Profile;
+use Duesentrieb26\PhpEdifact\Document\ArticleNumberType;
+use Duesentrieb26\PhpEdifact\Document\Date;
+use Duesentrieb26\PhpEdifact\Document\InventoryArticleKind;
+use Duesentrieb26\PhpEdifact\Document\InventoryDirection;
+use Duesentrieb26\PhpEdifact\Document\InventoryLine;
+use Duesentrieb26\PhpEdifact\Document\InventoryLocation;
+use Duesentrieb26\PhpEdifact\Document\InventoryOrder;
+use Duesentrieb26\PhpEdifact\Document\InventoryQuantity;
+use Duesentrieb26\PhpEdifact\Document\InventoryQuantityKind;
+use Duesentrieb26\PhpEdifact\Document\InventoryReferenceType;
+use Duesentrieb26\PhpEdifact\Document\InventoryReport;
+use Duesentrieb26\PhpEdifact\Document\InventoryReportType;
+use Duesentrieb26\PhpEdifact\Document\Party;
+use Duesentrieb26\PhpEdifact\Document\PartyIdType;
+use Duesentrieb26\PhpEdifact\Edifact;
+use Duesentrieb26\PhpEdifact\Envelope;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\Exception\UnsupportedMessageException;
+use Duesentrieb26\PhpEdifact\Exception\ValidationException;
+use Duesentrieb26\PhpEdifact\Message;
+use Duesentrieb26\PhpEdifact\Profile;
 use PHPUnit\Framework\TestCase;
 
 final class InvrptTranslatorTest extends TestCase

@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Profile\Itek42;
+namespace Duesentrieb26\PhpEdifact\Tests\Profile\Itek42;
 
-use Duesentrieb26\Edifact\Document\AdjustmentReferenceType;
-use Duesentrieb26\Edifact\Document\BankAccount;
-use Duesentrieb26\Edifact\Document\Contact;
-use Duesentrieb26\Edifact\Document\Date;
-use Duesentrieb26\Edifact\Document\InvoiceFunction;
-use Duesentrieb26\Edifact\Document\Party;
-use Duesentrieb26\Edifact\Document\PartyIdType;
-use Duesentrieb26\Edifact\Document\PaymentMeans;
-use Duesentrieb26\Edifact\Document\RemittanceAdvice;
-use Duesentrieb26\Edifact\Document\RemittanceDocumentType;
-use Duesentrieb26\Edifact\Document\RemittanceLine;
-use Duesentrieb26\Edifact\Edifact;
-use Duesentrieb26\Edifact\Envelope;
-use Duesentrieb26\Edifact\Exception\EdifactException;
-use Duesentrieb26\Edifact\Exception\UnsupportedMessageException;
-use Duesentrieb26\Edifact\Exception\ValidationException;
-use Duesentrieb26\Edifact\Message;
-use Duesentrieb26\Edifact\Profile;
+use Duesentrieb26\PhpEdifact\Document\AdjustmentReferenceType;
+use Duesentrieb26\PhpEdifact\Document\BankAccount;
+use Duesentrieb26\PhpEdifact\Document\Contact;
+use Duesentrieb26\PhpEdifact\Document\Date;
+use Duesentrieb26\PhpEdifact\Document\InvoiceFunction;
+use Duesentrieb26\PhpEdifact\Document\Party;
+use Duesentrieb26\PhpEdifact\Document\PartyIdType;
+use Duesentrieb26\PhpEdifact\Document\PaymentMeans;
+use Duesentrieb26\PhpEdifact\Document\RemittanceAdvice;
+use Duesentrieb26\PhpEdifact\Document\RemittanceDocumentType;
+use Duesentrieb26\PhpEdifact\Document\RemittanceLine;
+use Duesentrieb26\PhpEdifact\Edifact;
+use Duesentrieb26\PhpEdifact\Envelope;
+use Duesentrieb26\PhpEdifact\Exception\EdifactException;
+use Duesentrieb26\PhpEdifact\Exception\UnsupportedMessageException;
+use Duesentrieb26\PhpEdifact\Exception\ValidationException;
+use Duesentrieb26\PhpEdifact\Message;
+use Duesentrieb26\PhpEdifact\Profile;
 use PHPUnit\Framework\TestCase;
 
 final class RemadvTranslatorTest extends TestCase

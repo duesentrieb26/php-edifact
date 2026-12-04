@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Syntax;
+namespace Duesentrieb26\PhpEdifact\Syntax;
 
 final readonly class Segment
 {

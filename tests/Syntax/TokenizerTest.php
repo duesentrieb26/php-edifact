@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Tests\Syntax;
+namespace Duesentrieb26\PhpEdifact\Tests\Syntax;
 
-use Duesentrieb26\Edifact\Exception\SyntaxException;
-use Duesentrieb26\Edifact\Syntax\Charset;
-use Duesentrieb26\Edifact\Syntax\Segment;
-use Duesentrieb26\Edifact\Syntax\Tokenizer;
+use Duesentrieb26\PhpEdifact\Exception\SyntaxException;
+use Duesentrieb26\PhpEdifact\Syntax\Charset;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Syntax\Tokenizer;
 use PHPUnit\Framework\TestCase;
 
 final class TokenizerTest extends TestCase

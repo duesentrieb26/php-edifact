@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Profile\Itek42;
+namespace Duesentrieb26\PhpEdifact\Profile\Itek42;
 
-use Duesentrieb26\Edifact\Document\Date;
-use Duesentrieb26\Edifact\Document\Invoice;
-use Duesentrieb26\Edifact\Document\InvoiceFunction;
-use Duesentrieb26\Edifact\Document\InvoiceType;
-use Duesentrieb26\Edifact\Document\InvoiceLine;
-use Duesentrieb26\Edifact\MessageTranslator;
-use Duesentrieb26\Edifact\Problems;
-use Duesentrieb26\Edifact\Profile\Itek\InvoicReader;
-use Duesentrieb26\Edifact\Profile\Itek\InvoicSegments;
-use Duesentrieb26\Edifact\Profile\Itek\Num;
-use Duesentrieb26\Edifact\Profile\Itek\Segments;
-use Duesentrieb26\Edifact\Profile\Itek\Text;
-use Duesentrieb26\Edifact\Syntax\Segment;
+use Duesentrieb26\PhpEdifact\Document\Date;
+use Duesentrieb26\PhpEdifact\Document\Invoice;
+use Duesentrieb26\PhpEdifact\Document\InvoiceFunction;
+use Duesentrieb26\PhpEdifact\Document\InvoiceType;
+use Duesentrieb26\PhpEdifact\Document\InvoiceLine;
+use Duesentrieb26\PhpEdifact\MessageTranslator;
+use Duesentrieb26\PhpEdifact\Problems;
+use Duesentrieb26\PhpEdifact\Profile\Itek\InvoicReader;
+use Duesentrieb26\PhpEdifact\Profile\Itek\InvoicSegments;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Num;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Segments;
+use Duesentrieb26\PhpEdifact\Profile\Itek\Text;
+use Duesentrieb26\PhpEdifact\Syntax\Segment;
 
 /**
  * INVOIC in ITEK/EDITEC 4.2 (UN/EDIFACT D.96B).

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Duesentrieb26\Edifact\Document;
+namespace Duesentrieb26\PhpEdifact\Document;
 
 /** One thing the manufacturer wants done with a returned line. At most two of the three dates can be sent. */
 final class ReturnAction
