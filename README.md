@@ -579,6 +579,7 @@ Not mapped: driver, licence plate and carrier in the `TDT` (ITEK 3.5), the carri
 | Line: `netMultiplier`, `discountAmount` | `ALC+A++++SF` (above 1: `ALC+C`), `PCD+1`, `MOA+8` | `ALC+J++++SF`, `PCD+1`; `discountAmount` not transmitted |
 | `lineTotal`, `goodsValue`, `payableAmount` | `MOA+79`, `MOA+56`, `MOA+9` | same; `payableAmount` mandatory |
 | `taxableAmount` | `MOA+125`, mandatory | `MOA+125`, mandatory; additionally per tax rate in the tax line (with several rates, give it there per rate) |
+| `taxAmount` | not transmitted | `MOA+124` in the totals: the VAT of the whole invoice. The guide does not demand it, the validator of the GC group does |
 | `taxes` | `TAX+7+VAT+++:::…`, `MOA+150` | `TAX…+S`, `MOA+125`, `MOA+124`; at least one, plus a `TAX` per rate in the header |
 | `charges` | `ALC+C++++DL`, `MOA+8` | same |
 

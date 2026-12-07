@@ -252,7 +252,7 @@ final class InvoicReader
                         // after a TAX in the summary these amounts belong to that tax rate
                         $taxes[array_key_last($taxes)][$qualifier === '125' ? 2 : 1] = $amount;
                     } elseif ($summary) {
-                        $field = ['79' => 'lineTotal', '56' => 'goodsValue', '125' => 'taxableAmount', '9' => 'payableAmount'][$qualifier] ?? null;
+                        $field = ['79' => 'lineTotal', '56' => 'goodsValue', '125' => 'taxableAmount', '124' => 'taxAmount', '9' => 'payableAmount'][$qualifier] ?? null;
                         if ($field !== null) {
                             $header[$field] = $amount;
                         }

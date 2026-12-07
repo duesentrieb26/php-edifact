@@ -579,6 +579,7 @@ Nicht abgebildet: Fahrer, Kennzeichen und Frachtführer im `TDT` (ITEK 3.5), Lie
 | Zeile: `netMultiplier`, `discountAmount` | `ALC+A++++SF` (über 1: `ALC+C`), `PCD+1`, `MOA+8` | `ALC+J++++SF`, `PCD+1`; `discountAmount` nicht übertragen |
 | `lineTotal`, `goodsValue`, `payableAmount` | `MOA+79`, `MOA+56`, `MOA+9` | ebenso; `payableAmount` Pflicht |
 | `taxableAmount` | `MOA+125`, Pflicht | `MOA+125`, Pflicht; zusätzlich je Steuersatz in der Steuerzeile (bei mehreren Sätzen dort je Satz angeben) |
+| `taxAmount` | nicht übertragen | `MOA+124` im Summenteil: die Umsatzsteuer der ganzen Rechnung. Der Guide verlangt sie nicht, der Validator der GC-Gruppe schon |
 | `taxes` | `TAX+7+VAT+++:::…`, `MOA+150` | `TAX…+S`, `MOA+125`, `MOA+124`; mindestens eine, dazu `TAX` je Satz im Kopf |
 | `charges` | `ALC+C++++DL`, `MOA+8` | ebenso |
 
