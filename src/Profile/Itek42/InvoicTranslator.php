@@ -141,6 +141,8 @@ final class InvoicTranslator implements MessageTranslator
             ...InvoicSegments::moa('79', 'line total', $invoice->lineTotal, $p),
             ...InvoicSegments::moa('56', 'goods value', $invoice->goodsValue, $p),
             ...InvoicSegments::moa('125', 'taxable amount', $invoice->taxableAmount, $p),
+            // not mandatory in the guide; the GC validator wants 79, 56, 125, 124 and 9 exactly once each
+            ...InvoicSegments::moa('124', 'tax amount', $invoice->taxAmount, $p),
             ...InvoicSegments::moa('9', 'payable amount', $invoice->payableAmount, $p),
         );
         // No. 65-67 SG50 TAX with taxable amount and tax amount

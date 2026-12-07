@@ -33,6 +33,7 @@ final class Invoice
      * @param ?string               $payableAmount              invoice amount
      * @param list<TaxLine>         $taxes
      * @param list<AllowanceCharge> $charges                    freight, packaging, ... on the whole invoice; give the code (e.g. DL)
+     * @param ?string               $taxAmount                  VAT of the whole invoice, all rates together; ITEK 4.2 only
      */
     public function __construct(
         public string $number,
@@ -66,6 +67,7 @@ final class Invoice
         public ?string $payableAmount = null,
         public array $taxes = [],
         public array $charges = [],
+        public ?string $taxAmount = null,
     ) {
     }
 }
