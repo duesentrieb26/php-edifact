@@ -580,10 +580,11 @@ Nicht abgebildet: Fahrer, Kennzeichen und Frachtführer im `TDT` (ITEK 3.5), Lie
 | `lineTotal`, `goodsValue`, `payableAmount` | `MOA+79`, `MOA+56`, `MOA+9` | ebenso; `payableAmount` Pflicht |
 | `taxableAmount` | `MOA+125`, Pflicht | `MOA+125`, Pflicht; zusätzlich je Steuersatz in der Steuerzeile (bei mehreren Sätzen dort je Satz angeben) |
 | `taxAmount` | nicht übertragen | `MOA+124` im Summenteil: die Umsatzsteuer der ganzen Rechnung. Der Guide verlangt sie nicht, der Validator der GC-Gruppe schon |
+| `cashDiscountableAmount` | nicht übertragen | `MOA+109`: der skontofähige Betrag. Der Guide verlangt ihn nicht, der Validator der GSH schon, sobald `cashDiscounts` gesetzt ist |
 | `taxes` | `TAX+7+VAT+++:::…`, `MOA+150` | `TAX…+S`, `MOA+125`, `MOA+124`; mindestens eine, dazu `TAX` je Satz im Kopf |
 | `charges` | `ALC+C++++DL`, `MOA+8` | ebenso |
 
-Nicht abgebildet: Forderungskonto (`RFF+AP`), Filialnummer, Baustelle und Lieferempfänger (`NAD+BP`, `WE`, `DP`), Ursprungsland (`ALI`), Zolltarifnummer (`GIN+SC`), Reverse-Charge-Hinweis an der Position (`FTX+TXD`), weitere Positionsreferenzen (`AAY`, `ACE`, `ACD`, `ADA`), die Basis eines Zu-/Abschlags (`MOA+25`), bonus- und skontofähiger Betrag (`MOA+12`, `109`).
+Nicht abgebildet: Forderungskonto (`RFF+AP`), Filialnummer, Baustelle und Lieferempfänger (`NAD+BP`, `WE`, `DP`), Ursprungsland (`ALI`), Zolltarifnummer (`GIN+SC`), Reverse-Charge-Hinweis an der Position (`FTX+TXD`), weitere Positionsreferenzen (`AAY`, `ACE`, `ACD`, `ADA`), die Basis eines Zu-/Abschlags (`MOA+25`), der bonusfähige Betrag (`MOA+12`).
 
 ## Versionierung
 

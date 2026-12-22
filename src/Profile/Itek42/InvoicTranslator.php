@@ -144,6 +144,8 @@ final class InvoicTranslator implements MessageTranslator
             // not mandatory in the guide; the GC validator wants 79, 56, 125, 124 and 9 exactly once each
             ...InvoicSegments::moa('124', 'tax amount', $invoice->taxAmount, $p),
             ...InvoicSegments::moa('9', 'payable amount', $invoice->payableAmount, $p),
+            // not mandatory in the guide; the GSH validator wants it as soon as there is a cash discount (PAT+22)
+            ...InvoicSegments::moa('109', 'cash discountable amount', $invoice->cashDiscountableAmount, $p),
         );
         // No. 65-67 SG50 TAX with taxable amount and tax amount
         foreach ($invoice->taxes as $tax) {
