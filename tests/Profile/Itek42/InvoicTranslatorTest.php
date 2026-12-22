@@ -50,7 +50,7 @@ final class InvoicTranslatorTest extends TestCase
             lineTotal: '590.00', goodsValue: '590.00', taxableAmount: '590.00', payableAmount: '702.10',
             taxes: [new TaxLine('19.00', '112.10', '590.00')],
             charges: [new AllowanceCharge(true, amount: '4.90', code: 'DL')],
-            taxAmount: '112.10',
+            taxAmount: '112.10', cashDiscountableAmount: '702.10',
         );
         $out = (new Edifact())->write([$invoice], Profile::itek42(), new Envelope('S', 'R', '1'));
         self::assertStringContainsString("UNH+1+INVOIC:D:96B:UN:ITEK42'", $out);
@@ -62,12 +62,13 @@ final class InvoicTranslatorTest extends TestCase
             . "MOA+203:590,00'PAT+NSF'PRI+NTP:590,00:::1:PCE'PRI+GRP:590,00:::1:PCE'"
             . "RFF+ON:70060606:1000'DTM+171:20261118:102'RFF+AAJ:700707:1'DTM+171:20261117:102'"
             . "TAX+7+VAT+++:::19,00+S'MOA+124:112,10'ALC+J++++SF'PCD+1:1,0000'"       // 4.2: qualifier J, no money value
-            // the totals carry 79, 56, 125, 124 and 9 once each, as the GC validator demands
-            . "UNS+S'MOA+79:590,00'MOA+56:590,00'MOA+125:590,00'MOA+124:112,10'MOA+9:702,10'TAX+7+VAT+++:::19,00+S'MOA+125:590,00'MOA+124:112,10'ALC+C++++DL'MOA+8:4,90'",
+            // the totals carry 79, 56, 125, 124 and 9 once each, as the GC validator demands, and 109, as GSH does with PAT+22
+            . "UNS+S'MOA+79:590,00'MOA+56:590,00'MOA+125:590,00'MOA+124:112,10'MOA+9:702,10'MOA+109:702,10'TAX+7+VAT+++:::19,00+S'MOA+125:590,00'MOA+124:112,10'ALC+C++++DL'MOA+8:4,90'",
             self::body($out),
         );
         $read = (new Edifact())->read($out)->messages[0]->document;
         self::assertSame('112.10', $read->taxAmount, 'the tax amount of the totals');
+        self::assertSame('702.10', $read->cashDiscountableAmount);
         self::assertEquals([new TaxLine('19.00', '112.10', '590.00')], $read->taxes, 'the tax amount of the rate stays with the rate');
     }
 

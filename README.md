@@ -580,10 +580,11 @@ Not mapped: driver, licence plate and carrier in the `TDT` (ITEK 3.5), the carri
 | `lineTotal`, `goodsValue`, `payableAmount` | `MOA+79`, `MOA+56`, `MOA+9` | same; `payableAmount` mandatory |
 | `taxableAmount` | `MOA+125`, mandatory | `MOA+125`, mandatory; additionally per tax rate in the tax line (with several rates, give it there per rate) |
 | `taxAmount` | not transmitted | `MOA+124` in the totals: the VAT of the whole invoice. The guide does not demand it, the validator of the GC group does |
+| `cashDiscountableAmount` | not transmitted | `MOA+109`: the amount the cash discount is taken from. The guide does not demand it, the validator of GSH does as soon as `cashDiscounts` is set |
 | `taxes` | `TAX+7+VAT+++:::…`, `MOA+150` | `TAX…+S`, `MOA+125`, `MOA+124`; at least one, plus a `TAX` per rate in the header |
 | `charges` | `ALC+C++++DL`, `MOA+8` | same |
 
-Not mapped: receivables account (`RFF+AP`), branch number, construction site and delivery recipient (`NAD+BP`, `WE`, `DP`), country of origin (`ALI`), customs tariff number (`GIN+SC`), the reverse charge note on the line (`FTX+TXD`), further line references (`AAY`, `ACE`, `ACD`, `ADA`), the basis of an allowance or charge (`MOA+25`), the amounts eligible for bonus and for cash discount (`MOA+12`, `109`).
+Not mapped: receivables account (`RFF+AP`), branch number, construction site and delivery recipient (`NAD+BP`, `WE`, `DP`), country of origin (`ALI`), customs tariff number (`GIN+SC`), the reverse charge note on the line (`FTX+TXD`), further line references (`AAY`, `ACE`, `ACD`, `ADA`), the basis of an allowance or charge (`MOA+25`), the amount eligible for bonus (`MOA+12`).
 
 ## Versioning
 
